@@ -1,0 +1,2684 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expedição Científica — Recuperação 3º Trimestre | Ciências 9º Ano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f3efe6;
+      --paper-card: #fcfaf5;
+      --paper-inset: #eae4d6;
+      --ink: #13251d;
+      --ink-soft: #43574e;
+      --ink-muted: #6c7d74;
+      --pine: #16593f;
+      --pine-deep: #0e3d2b;
+      --pine-tint: #e3f0e8;
+      --amber: #c75b12;
+      --amber-tint: #fbece0;
+      --cobalt: #135b8a;
+      --cobalt-tint: #e2eff8;
+      --crimson: #a82828;
+      --crimson-tint: #fae6e6;
+      --gold: #a67810;
+      --gold-tint: #fbf3db;
+      --border: #d5cdbc;
+      --border-strong: #b4aa95;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --shadow-card: 0 8px 24px -10px rgba(19, 37, 29, 0.14), 0 1px 3px rgba(19, 37, 29, 0.06);
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(rgba(22, 89, 63, 0.07) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(243,239,230,0) 320px);
+      background-size: 22px 22px, 100% 100%;
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    /* ============ TOP BIO-EXPEDITION BAR ============ */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(252, 250, 245, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-emblem {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--pine);
+      color: var(--paper-card);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,0.18);
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-size: 0.74rem;
+      color: var(--ink-soft);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .hud-stats {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hud-pill {
+      background: var(--paper-inset);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-pill code {
+      font-family: var(--font-mono);
+      color: var(--pine);
+      font-weight: 700;
+    }
+
+    .btn-reset-mini {
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-reset-mini:hover {
+      border-color: var(--crimson);
+      color: var(--crimson);
+      background: var(--crimson-tint);
+    }
+
+    /* ============ PASSPORT STAMP NAVIGATION ============ */
+    .passport-strip {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px 10px;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .stamp-tab {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: var(--paper-card);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stamp-tab:hover:not(:disabled) {
+      border-color: var(--pine);
+      transform: translateY(-1px);
+    }
+
+    .stamp-tab:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+    }
+
+    .stamp-tab.active {
+      border-color: var(--pine);
+      background: var(--pine);
+      color: #ffffff;
+    }
+
+    .stamp-tab.done:not(.active) {
+      border-color: var(--pine);
+      background: var(--pine-tint);
+    }
+
+    .stamp-num {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      opacity: 0.78;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .stamp-label {
+      font-size: 0.79rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .stamp-badge {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(22, 89, 63, 0.14);
+      color: var(--pine-deep);
+    }
+
+    .stamp-tab.active .stamp-badge {
+      background: rgba(255,255,255,0.22);
+      color: #ffffff;
+    }
+
+    /* ============ MAIN CONTAINER ============ */
+    .shell {
+      max-width: 980px;
+      margin: 24px auto 64px;
+      padding: 0 20px;
+    }
+
+    .screen { display: none; animation: riseIn 0.28s ease-out; }
+    .screen.visible { display: block; }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============ START / REGISTRATION DOSSIER ============ */
+    .hero-dossier {
+      background: var(--paper-card);
+      border: 1.5px solid var(--border);
+      border-top: 6px solid var(--pine);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--pine);
+      background: var(--pine-tint);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero-dossier h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.12;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .hero-dossier p.lead {
+      color: var(--ink-soft);
+      font-size: 0.96rem;
+      margin-bottom: 18px;
+    }
+
+    .mission-roadmap {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .mission-roadmap li {
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+      font-size: 0.87rem;
+      color: var(--ink);
+      padding: 7px 10px;
+      background: var(--paper);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .mission-roadmap .rm-code {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--pine);
+      flex-shrink: 0;
+    }
+
+    .login-box {
+      background: var(--paper);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+
+    .login-box h2 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .login-box .note {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      margin-bottom: 16px;
+    }
+
+    .field-group { margin-bottom: 14px; }
+
+    .field-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--paper-card);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .text-input:focus {
+      border-color: var(--pine);
+      box-shadow: 0 0 0 3px rgba(22, 89, 63, 0.15);
+    }
+
+    .turma-picker {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .turma-btn {
+      padding: 10px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--paper-card);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .turma-btn.selected {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: #ffffff;
+    }
+
+    .rules-note {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--gold-tint);
+      border: 1px solid #e4cb86;
+      font-size: 0.79rem;
+      color: #5c4308;
+    }
+
+    /* ============ BUTTONS ============ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 700;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--pine);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover { background: var(--pine-deep); transform: translateY(-1px); }
+
+    .btn-accent {
+      background: var(--amber);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover { background: #a8490b; transform: translateY(-1px); }
+
+    .btn-outline {
+      background: var(--paper-card);
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .btn-outline:hover { border-color: var(--pine); color: var(--pine); }
+
+    .btn-full { width: 100%; }
+
+    /* ============ MISSION CARD STRUCTURE ============ */
+    .mission-header {
+      background: var(--paper-card);
+      border: 1.5px solid var(--border);
+      border-left: 6px solid var(--pine);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .mission-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      font-weight: 800;
+      line-height: 1.18;
+      margin: 4px 0 6px;
+    }
+
+    .mission-header p {
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+      max-width: 650px;
+    }
+
+    .mission-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .score-chip {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--paper-inset);
+      border: 1px solid var(--border-strong);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .hint-toggle {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--cobalt);
+      background: var(--cobalt-tint);
+      border: 1px solid #b3d3ea;
+      border-radius: 999px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+
+    .hint-toggle:hover { background: #cfe5f5; }
+
+    .hint-drawer {
+      display: none;
+      background: #f0f6fa;
+      border: 1.5px solid #9ec4df;
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      font-size: 0.87rem;
+      color: #16364c;
+    }
+
+    .hint-drawer.open { display: block; animation: riseIn 0.2s ease; }
+
+    .hint-drawer h4 {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      margin-bottom: 8px;
+      color: var(--cobalt);
+    }
+
+    .hint-drawer ul { padding-left: 18px; display: grid; gap: 5px; }
+
+    /* ============ CHALLENGE BLOCKS ============ */
+    .challenge-block {
+      background: var(--paper-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(19, 37, 29, 0.04);
+    }
+
+    .challenge-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .challenge-head h3 {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .pts-tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--pine);
+      background: var(--pine-tint);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .challenge-desc {
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      margin-bottom: 16px;
+    }
+
+    /* ============ MISSION 1: DNA LADDER ============ */
+    .dna-lab {
+      background: #13251d;
+      color: #f4f1ea;
+      border-radius: var(--radius-md);
+      padding: 18px;
+      overflow-x: auto;
+    }
+
+    .dna-legend {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.76rem;
+      font-family: var(--font-mono);
+      margin-bottom: 14px;
+      color: #cbd8d0;
+    }
+
+    .dna-grid {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(64px, 1fr));
+      gap: 8px;
+      min-width: 540px;
+    }
+
+    .dna-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dna-template {
+      width: 52px;
+      height: 44px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .base-A { background: #1d7a55; }
+    .base-T { background: #c75b12; }
+    .base-C { background: #19689c; }
+    .base-G { background: #8f6b12; }
+
+    .dna-bond {
+      height: 18px;
+      width: 4px;
+      border-left: 2px dashed rgba(255,255,255,0.35);
+      border-right: 2px dashed rgba(255,255,255,0.35);
+    }
+
+    .dna-slot {
+      width: 52px;
+      height: 46px;
+      border-radius: 8px;
+      border: 2px dashed rgba(255,255,255,0.45);
+      background: rgba(255,255,255,0.08);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .dna-slot:hover { border-color: #f6d57a; background: rgba(255,255,255,0.16); }
+
+    .dna-slot.filled { border-style: solid; border-color: rgba(255,255,255,0.4); }
+    .dna-slot.is-ok { box-shadow: 0 0 0 3px #4ade80; border-color: #4ade80; }
+    .dna-slot.is-err { box-shadow: 0 0 0 3px #f87171; border-color: #f87171; }
+
+    .dna-picker-row {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: #cbd8d0;
+    }
+
+    /* ============ TOGGLE CLASSIFIER CARDS ============ */
+    .classifier-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .classifier-grid.two-col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .classify-card {
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .classify-card.is-ok { border-color: var(--pine); background: var(--pine-tint); }
+    .classify-card.is-err { border-color: var(--crimson); background: var(--crimson-tint); }
+
+    .classify-text { font-size: 0.88rem; font-weight: 600; color: var(--ink); }
+    .classify-sub { font-size: 0.78rem; color: var(--ink-soft); font-weight: 500; margin-top: 2px; }
+
+    .pill-choices {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .choice-pill {
+      flex: 1 1 auto;
+      padding: 7px 10px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--paper-card);
+      font-family: var(--font-body);
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.12s ease;
+      text-align: center;
+    }
+
+    .choice-pill:hover { border-color: var(--pine); }
+    .choice-pill.selected {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: #ffffff;
+    }
+
+    .item-fb {
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-top: 2px;
+      display: none;
+    }
+
+    .classify-card.is-ok .item-fb,
+    .match-row.is-ok .item-fb { display: block; color: var(--pine-deep); }
+    .classify-card.is-err .item-fb,
+    .match-row.is-err .item-fb { display: block; color: var(--crimson); }
+
+    /* ============ SELECT / MATCHING ROWS ============ */
+    .match-list { display: grid; gap: 10px; }
+
+    .match-row {
+      display: grid;
+      grid-template-columns: 1fr 240px;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 14px;
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .match-row.is-ok { border-color: var(--pine); background: var(--pine-tint); }
+    .match-row.is-err { border-color: var(--crimson); background: var(--crimson-tint); }
+
+    .styled-select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--paper-card);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    /* ============ TAP-TO-ORDER SEQUENCER ============ */
+    .seq-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .seq-status {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--pine);
+      font-weight: 700;
+    }
+
+    .seq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .seq-card {
+      position: relative;
+      text-align: left;
+      padding: 13px 14px 13px 46px;
+      background: var(--paper);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      font-family: var(--font-body);
+      color: var(--ink);
+    }
+
+    .seq-card:hover { border-color: var(--pine); transform: translateY(-1px); }
+    .seq-card.picked { border-color: var(--pine); background: var(--pine-tint); }
+    .seq-card.is-ok { border-color: var(--pine); background: var(--pine-tint); }
+    .seq-card.is-err { border-color: var(--crimson); background: var(--crimson-tint); }
+
+    .seq-badge {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      background: var(--paper-card);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .seq-card.picked .seq-badge {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: #ffffff;
+    }
+
+    .seq-card-title { font-weight: 800; font-size: 0.9rem; margin-bottom: 3px; }
+    .seq-card-desc { font-size: 0.8rem; color: var(--ink-soft); line-height: 1.38; }
+
+    /* ============ MISSION 3: INTERACTIVE PUNNETT SQUARE ============ */
+    .punnett-layout {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .punnett-table {
+      border-collapse: separate;
+      border-spacing: 6px;
+      background: var(--paper);
+      padding: 10px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+    }
+
+    .punnett-table th {
+      width: 68px;
+      height: 46px;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 700;
+      background: var(--ink);
+      color: var(--paper-card);
+      border-radius: 8px;
+    }
+
+    .punnett-table th.corner {
+      background: var(--paper-inset);
+      color: var(--ink-soft);
+      font-size: 0.78rem;
+    }
+
+    .punnett-cell-btn {
+      width: 84px;
+      height: 76px;
+      border-radius: 10px;
+      border: 2px dashed var(--border-strong);
+      background: var(--paper-card);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: all 0.14s ease;
+    }
+
+    .punnett-cell-btn:hover { border-color: var(--pine); background: var(--pine-tint); }
+    .punnett-cell-btn.filled { border-style: solid; border-color: var(--pine); }
+    .punnett-cell-btn.is-ok { border-color: var(--pine); background: var(--pine-tint); }
+    .punnett-cell-btn.is-err { border-color: var(--crimson); background: var(--crimson-tint); }
+
+    .p-geno {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .p-pheno {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .punnett-questions { display: grid; gap: 12px; }
+
+    /* ============ FEEDBACK BANNER & ACTION FOOTER ============ */
+    .mission-feedback {
+      display: none;
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .mission-feedback.show { display: block; animation: riseIn 0.2s ease; }
+    .mission-feedback.success { background: var(--pine-tint); border: 1.5px solid var(--pine); color: var(--pine-deep); }
+    .mission-feedback.warning { background: var(--amber-tint); border: 1.5px solid var(--amber); color: #7a3307; }
+
+    .mission-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    /* ============ FINAL CERTIFICATE SCREEN ============ */
+    .cert-card {
+      background: var(--paper-card);
+      border: 2px solid var(--pine);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .cert-banner {
+      background: var(--pine);
+      color: #ffffff;
+      padding: 26px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .cert-banner h2 {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 800;
+    }
+
+    .cert-grade-box {
+      background: rgba(255,255,255,0.14);
+      border: 1.5px solid rgba(255,255,255,0.35);
+      border-radius: var(--radius-md);
+      padding: 10px 18px;
+      text-align: center;
+    }
+
+    .cert-grade-big {
+      font-family: var(--font-mono);
+      font-size: 1.85rem;
+      font-weight: 700;
+      line-height: 1.05;
+    }
+
+    .cert-grade-sub { font-size: 0.75rem; opacity: 0.9; }
+
+    .cert-body { padding: 26px 30px; display: grid; gap: 20px; }
+
+    .cert-identity {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .id-tile {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+    }
+
+    .id-tile span {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .id-tile strong { font-size: 0.96rem; color: var(--ink); }
+
+    .code-vault {
+      background: #13251d;
+      color: #f4f1ea;
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .code-vault-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #a4d4bc;
+      font-weight: 700;
+    }
+
+    .auth-code-display {
+      font-family: var(--font-mono);
+      font-size: clamp(1rem, 2.4vw, 1.35rem);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #fde68a;
+      word-break: break-all;
+      background: rgba(255,255,255,0.08);
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+
+    .cert-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+
+    .cert-table th, .cert-table td {
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      text-align: left;
+    }
+
+    .cert-table th { background: var(--paper-inset); font-weight: 700; }
+    .cert-table td.mono { font-family: var(--font-mono); font-weight: 700; text-align: center; }
+
+    .copy-toast {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #86efac;
+      min-height: 1.2em;
+    }
+
+    .cert-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 820px) {
+      .hero-dossier { grid-template-columns: 1fr; padding: 22px; }
+      .passport-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .classifier-grid.two-col, .seq-grid, .punnett-layout, .cert-identity { grid-template-columns: 1fr; }
+      .match-row { grid-template-columns: 1fr; }
+      .mission-meta { align-items: flex-start; }
+    }
+
+    @media print {
+      .topbar, .mission-actions, .cert-actions, .no-print { display: none !important; }
+      body { background: #ffffff; }
+      .shell { margin: 0; padding: 0; max-width: 100%; }
+      .cert-card { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 3v18M18 3v18M6 7h12M6 12h12M6 17h12"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Expedição Científica — 9º Ano</div>
+          <div class="brand-sub">Colégio Pinheiros • Recuperação 3º Trimestre (Aulas 35–50)</div>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <a class="btn-reset-mini" href="./index.html" style="text-decoration:none;">← Central</a>
+        <span class="hud-pill" id="hud-student" style="display:none;">Estudante: <strong id="hud-name"></strong></span>
+        <span class="hud-pill">Pontuação: <code id="hud-score">0/100</code></span>
+        <button type="button" class="btn-reset-mini" id="btn-reset-session" style="display:none;" title="Limpar dados salvos neste dispositivo">Trocar aluno</button>
+      </div>
+    </div>
+
+    <nav class="passport-strip" id="passport-nav" aria-label="Progresso das 5 missões">
+      <button class="stamp-tab" data-go="m1" disabled>
+        <div class="stamp-num"><span>01</span><span class="stamp-badge" id="st-m1">—</span></div>
+        <div class="stamp-label">DNA &amp; Núcleo</div>
+      </button>
+      <button class="stamp-tab" data-go="m2" disabled>
+        <div class="stamp-num"><span>02</span><span class="stamp-badge" id="st-m2">—</span></div>
+        <div class="stamp-label">Mitose &amp; Meiose</div>
+      </button>
+      <button class="stamp-tab" data-go="m3" disabled>
+        <div class="stamp-num"><span>03</span><span class="stamp-badge" id="st-m3">—</span></div>
+        <div class="stamp-label">Mendel &amp; Biotech</div>
+      </button>
+      <button class="stamp-tab" data-go="m4" disabled>
+        <div class="stamp-num"><span>04</span><span class="stamp-badge" id="st-m4">—</span></div>
+        <div class="stamp-label">Evolução</div>
+      </button>
+      <button class="stamp-tab" data-go="m5" disabled>
+        <div class="stamp-num"><span>05</span><span class="stamp-badge" id="st-m5">—</span></div>
+        <div class="stamp-label">SNUC Curitiba</div>
+      </button>
+      <button class="stamp-tab" data-go="cert" disabled>
+        <div class="stamp-num"><span>FINAL</span><span class="stamp-badge" id="st-cert">🔒</span></div>
+        <div class="stamp-label">Comprovante</div>
+      </button>
+    </nav>
+  </header>
+
+  <main class="shell">
+
+    <!-- ==================== SCREEN 0: INÍCIO ==================== -->
+    <section id="screen-start" class="screen visible">
+      <div class="hero-dossier">
+        <div>
+          <span class="eyebrow">Caderno Interativo de Recuperação • 3º Trimestre</span>
+          <h1>5 Missões para Recuperar Ciências do 9º Ano</h1>
+          <p class="lead">
+            Resolva os desafios práticos diretamente na tela sobre todo o conteúdo do 3º trimestre. Ao completar as 5 missões, o sistema gera seu <strong>Comprovante + Código de Autenticação</strong> para entregar no Google Classroom.
+          </p>
+          <ul class="mission-roadmap">
+            <li><span class="rm-code">M01</span> <strong>Núcleo, DNA e Radiações</strong> (Aulas 35–37) — Pareador de dupla hélice e filtro radiológico</li>
+            <li><span class="rm-code">M02</span> <strong>Divisão Celular e Reprodução</strong> (Aulas 38–40) — Mitose × Meiose e fases na ordem</li>
+            <li><span class="rm-code">M03</span> <strong>1ª Lei de Mendel e Biotecnologia</strong> (Aulas 41–43) — Quadro de Punnett interativo e OGMs</li>
+            <li><span class="rm-code">M04</span> <strong>Evolução e Especiação</strong> (Aulas 44–48) — Fixismo, Lamarck, Darwin, Neodarwinismo</li>
+            <li><span class="rm-code">M05</span> <strong>SNUC (Curitiba/PR) e Sustentabilidade</strong> (Aulas 49–50) — UCs reais e impactos urbanos</li>
+          </ul>
+        </div>
+
+        <div class="login-box">
+          <h2>Identificação do Estudante</h2>
+          <p class="note">Seu nome completo e turma ficam vinculados ao código final de comprovação.</p>
+
+          <div class="field-group">
+            <label for="input-nome">Nome completo (sem abreviações)</label>
+            <input type="text" id="input-nome" class="text-input" placeholder="Ex.: Ana Clara Souza Pereira" autocomplete="name">
+          </div>
+
+          <div class="field-group">
+            <label>Turma</label>
+            <div class="turma-picker">
+              <button type="button" class="turma-btn" data-turma="A">9º Ano A</button>
+              <button type="button" class="turma-btn" data-turma="B">9º Ano B</button>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-full" id="btn-start">Iniciar Expedição Científica →</button>
+          <p id="start-err" style="color:var(--crimson); font-size:0.82rem; font-weight:700; margin-top:8px;"></p>
+
+          <div class="rules-note">
+            <strong>Como funciona a nota:</strong> cada missão vale <strong>20 pontos</strong> (total 100 pts = 10,0 ou 2,0 na recuperação). Se errar algum item, você verá o que precisa corrigir e poderá tentar de novo (com ajuste de -2 pts por tentativa extra, garantindo no mínimo 12/20 ao dominar a missão). Seu progresso fica salvo automaticamente neste aparelho.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MISSÃO 1: DNA, NÚCLEO E RADIAÇÕES ==================== -->
+    <section id="screen-m1" class="screen">
+      <div class="mission-header">
+        <div>
+          <span class="eyebrow">Missão 01 • Aulas 35, 36 e 37</span>
+          <h2>Laboratório Celular: Núcleo, DNA e Radiações</h2>
+          <p>Monte a fita complementar da molécula de DNA, relacione as partes do núcleo e separe radiações ionizantes de não-ionizantes.</p>
+        </div>
+        <div class="mission-meta">
+          <span class="score-chip" id="chip-m1">0 / 20 pts</span>
+          <button type="button" class="hint-toggle" data-hint="hint-m1">📖 Revisão Rápida</button>
+        </div>
+      </div>
+
+      <div class="hint-drawer" id="hint-m1">
+        <h4>Resumo das Aulas 35 a 37</h4>
+        <ul>
+          <li><strong>Núcleo (eucariontes):</strong> <em>Carioteca</em> (membrana com poros seletivos), <em>Nucleoplasma</em> (líquido interno), <em>Nucléolo</em> (produz ribossomos) e <em>Cromatina</em> (fios de DNA + proteínas que se compactam em cromossomos na divisão).</li>
+          <li><strong>DNA e Cariótipo:</strong> dupla hélice com pareamento obrigatório <code>A–T</code> e <code>C–G</code>. Célula somática humana tem <strong>46 cromossomos</strong> em <strong>23 pares</strong> (22 autossômicos + XX mulher / XY homem).</li>
+          <li><strong>Radiações:</strong> <em>Não-ionizantes</em> (rádio, Wi-Fi, micro-ondas, luz visível) têm baixa energia e não quebram o DNA. <em>Ionizantes</em> (UV extremo, Raios-X, Raios Gama) têm alta energia, podem causar mutações no DNA e exigem blindagem de <strong>chumbo</strong>.</li>
+        </ul>
+      </div>
+
+      <!-- 1A: Pareador de DNA -->
+      <div class="challenge-block">
+        <div class="challenge-head">
+          <h3>1A. Pareador Interativo de Dupla Hélice (DNA)</h3>
+          <span class="pts-tag">8 pontos</span>
+        </div>
+        <p class="challenge-desc">Clique nos 8 quadrados pontilhados da fita inferior para alternar entre <code>A</code>, <code>T</code>, <code>C</code> e <code>G</code> até formar o pareamento complementar exato da fita molde.</p>
+        <div class="dna-lab">
+          <div class="dna-legend">
+            <span>Regra química: <strong>A ↔ T</strong> (Adenina–Timina)</span>
+            <span>|</span>
+            <span><strong>C ↔ G</strong> (Citosina–Guanina)</span>
+          </div>
+          <div class="dna-grid" id="dna-grid"></div>
+          <div class="dna-picker-row">
+            <span>Dica: cada clique no quadrado alterna A → T → C → G.</span>
+            <button type="button" class="btn-reset-mini" style="color:#f4f1ea; border-color:rgba(255,255,255,0.35);" id="btn-clear-dna">Limpar fita</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1B: Núcleo e Cariótipo -->
+      <div class="challenge-block">
+        <div class="challenge-head">
+          <h3>1B. Estruturas do Núcleo e Cariótipo Humano</h3>
+          <span class="pts-tag">6 pontos</span>
+        </div>
+        <p class="challenge-desc">Associe cada descrição ao conceito científico correto.</p>
+        <div class="match-list" id="m1b-list"></div>
+      </div>
+
+      <!-- 1C: Escudo Radiológico -->
+      <div class="challenge-block">
+        <div class="challenge-head">
+          <h3>1C. Filtro de Radiações na Saúde</h3>
+          <span class="pts-tag">6 pontos</span>
+        </div>
+        <p class="challenge-desc">Classifique cada tipo de radiação em <strong>Não-Ionizante</strong> (baixa energia, não quebra o DNA) ou <strong>Ionizante</strong> (alta energia, pode causar mutações no DNA).</p>
+        <div class="classifier-grid two-col" id="m1c-grid"></div>
+      </div>
+
+      <div class="mission-feedback" id="fb-m1"></div>
+      <div class="mission-actions">
+        <button type="button" class="btn btn-outline" data-go="start">← Início</button>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-accent" id="verify-m1">Verificar Missão 01 ✓</button>
+          <button type="button" class="btn btn-primary" id="next-m1" data-go="m2" style="display:none;">Avançar para Missão 02 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MISSÃO 2: MITOSE, MEIOSE E REPRODUÇÃO ==================== -->
+    <section id="screen-m2" class="screen">
+      <div class="mission-header">
+        <div>
+          <span class="eyebrow">Missão 02 • Aulas 38, 39 e 40</span>
+          <h2>Central de Divisão Celular e Hereditariedade</h2>
+          <p>Separe características de Mitose e Meiose, coloque as 4 fases da mitose na ordem correta e analise casos de reprodução.</p>
+        </div>
+        <div class="mission-meta">
+          <span class="score-chip" id="chip-m2">0 / 20 pts</span>
+          <button type="button" class="hint-toggle" data-hint="hint-m2">📖 Revisão Rápida</button>
+        </div>
+      </div>
+
+      <div class="hint-drawer" id="hint-m2">
+        <h4>Resumo das Aulas 38 a 40</h4>
+        <ul>
+          <li><strong>Mitose (células somáticas):</strong> 1 célula <code>2n</code> gera <strong>2 células idênticas (2n)</strong>. Funções: crescimento, cicatrização e reprodução assexuada.</li>
+          <li><strong>Fases da Mitose (Pró-Meta-Ana-Tel):</strong> <em>Prófase</em> (condensa DNA, carioteca some) → <em>Metáfase</em> (cromossomos alinhados no meio/placa equatorial) → <em>Anáfase</em> (separação das cromátides-irmãs) → <em>Telófase</em> (2 novos núcleos + citocinese).</li>
+          <li><strong>Meiose (gônadas):</strong> 1 célula <code>2n</code> gera <strong>4 células haploides variadas (n)</strong> (gametas). Possui <strong>crossing-over</strong> (troca de trechos entre homólogos → variabilidade genética).</li>
+          <li><strong>Reprodução:</strong> <em>Sexuada</em> usa gametas (23 + 23 = zigoto 46) e gera variabilidade; <em>Assexuada</em> (ex.: fragmentação da estrela-do-mar) gera clones idênticos.</li>
+        </ul>
+      </div>
+
+      <!-- 2A: Classificador Mitose vs Meiose -->
+      <div class="challenge-block">
+        <div class="challenge-head">
+          <h3>2A. Classificador: Mitose × Meiose</h3>
+          <span class="pts-tag">10 pontos</span>
+        </div>
+        <p class="challenge-desc">Indique a qual divisão celular corresponde cada afirmação abaixo.</p>
+        <div class="classifier-grid" id="m2a-grid"></div>
+      </div>
+
+      <!-- 2B: Sequenciador Fases da Mitose -->
+      <div class="challenge-block">
+        <div class="challenge-head">
+          <h3>2B. Sequenciador das 4 Fases da Mitose</h3>
+          <span class="pts-tag">6 pontos</span>
+        </div>
+        <p class="challenge-desc">Toque nos cartões na <strong>ordem cronológica correta (1º → 2º → 3º → 4º)</strong> de uma divisão mitótica.</p>
+        <div class="seq-controls">
+          <span class="seq-status" id="seq-m2b-status">Selecionadas: 0 de 4</span>
+          <button type="button" class="btn-reset-mini" id="btn-clear-m2b">Limpar ordem</button>
+        </div>
+        <div class="seq-grid" id="m2b-grid"></div>
+      </div>
+
+      <!-- 2C: Reprodução Sexuada vs Assexuada -->
+      <div class="challenge-block">
+        <div class="challenge-head">
+          <h3>2C. Reprodução e Continuidade da Espécie</h3>
+          <span class="pts-tag">4 pontos</span>
+        </div>
+        <p class="challenge-desc">Classifique os dois casos reprodutivos abaixo.</p>
+        <div class="classifier-grid two-col" id="m2c-grid"></div>
+      </div>
+
+      <div class="mission-feedback" id="fb-m2"></div>
+      <div class="mission-actions">
+        <button type="button" class="btn btn-outline" data-go="m1">← Missão 01</button>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-accent" id="verify-m2">Verificar Missão 02 ✓</button>
+          <button type="button" class="btn btn-primary" id="next-m2" data-go="m3" style="display:none;">Avançar para Missão 03 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MISSÃO 3: MENDEL, PUNNETT E BIOTECNOLOGIA ==================== -->
+    <section id="screen-m3" class="screen">
+      <div class="mission-header">
+        <div>
+          <span class="eyebrow">Missão 03 • Aulas 41, 42 e 43</span>
+          <h2>Estação Mendeliana &amp; Engenharia Genética</h2>
+          <p>Preencha o Quadro de Punnett interativo, calcule probabilidades hereditárias e identifique ferramentas da biotecnologia.</p>
+        </div>
+        <div class="mission-meta">
+          <span class="score-chip" id="chip-m3">0 / 20 pts</span>
+          <button type="button" class="hint-toggle" data-hint="hint-m3">📖 Revisão Rápida</button>
+        </div>
+      </div>
+
+      <div class="hint-drawer" id="hint-m3">
+        <h4>Resumo das Aulas 41 a 43</h4>
+        <ul>
+          <li><strong>1ª Lei de Mendel:</strong> cada característica depende de um par de alelos que se separam na formação dos gametas. Na geração F2 de híbridos (<code>Vv × Vv</code>), surge a proporção fenotípica <strong>3 dominantes : 1 recessivo (75% : 25%)</strong>.</li>
+          <li><strong>Vocabulário:</strong> <em>Homozigoto dominante</em> (<code>AA</code>), <em>Heterozigoto</em> (<code>Aa</code>), <em>Homozigoto recessivo</em> (<code>aa</code>). Cada um dos 4 quadrantes do Quadro de Punnett vale <strong>25%</strong>.</li>
+          <li><strong>Biotecnologia:</strong> <em>Transgênico (OGM)</em> = recebe gene de outra espécie (ex.: bactéria com gene da insulina humana); <em>Clonagem</em> = cópia geneticamente idêntica (ex.: ovelha Dolly); <em>CRISPR-Cas9</em> = edição precisa de trechos do DNA ("tesoura molecular").</li>
+        </ul>
+      </div>
+
+      <!-- 3A: Quadro de Punnett Interativo -->
+      <div class="challenge-block">
+        <div class="challenge-head">
+          <h3>3A. Construtor Interativo do Quadro de Punnett (Albinismo)</h3>
+          <span class="pts-tag">10 pontos</span>
+        </div>
+        <p class="challenge-desc">
+          Em humanos, a pigmentação normal é dominante (<code>A</code>) e o albinismo é recessivo (<code>a</code>). Um casal <strong>ambos heterozigotos (<code>Aa × Aa</code>)</strong> deseja prever as chances para o filho. <strong>Clique em cada um dos 4 quadrantes</strong> abaixo para escolher o genótipo (<code>AA</code>, <code>Aa</code> ou <code>aa</code>) e responda às probabilidades ao lado.
+        </p>
+
+        <div class="punnett-layout">
+          <table class="punnett-table" aria-label="Quadro de Punnett Aa vezes Aa">
+            <thead>
+              <tr>
+                <th class="corner">×</th>
+                <th>A</th>
+                <th>a</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>A</th>
+                <td><button type="button" class="punnett-cell-btn" data-cell="0"><span class="p-geno">?</span><span class="p-pheno">Clique</span></button></td>
+                <td><button type="button" class="punnett-cell-btn" data-cell="1"><span class="p-geno">?</span><span class="p-pheno">Clique</span></button></td>
+              </tr>
+              <tr>
+                <th>a</th>
+                <td><button type="button" class="punnett-cell-btn" data-cell="2"><span class="p-geno">?</span><span class="p-pheno">Clique</span></button></td>
+                <td><button type="button" class="punnett-cell-btn" data-cell="3"><span class="p-geno">?</span><span class="p-pheno">Clique</span></button></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="punnett-questions" id="m3a-questions"></div>
+        </div>
+      </div>
+
+      <!-- 3B: Conceitos de Mendel -->
+      <div class="challenge-block">
+        <div class="challenge-head">
+          <h3>3B. Vocabulário da 1ª Lei de Mendel</h3>
+          <span class="pts-tag">4 pontos</span>
+        </div>
+        <div class="match-list" id="m3b-list"></div>
+      </div>
+
+      <!-- 3C: Biotecnologia -->
+      <div class="challenge-block">
+        <div class="challenge-head">
+          <h3>3C. Radar de Biotecnologia e Bioética</h3>
+          <span class="pts-tag">6 pontos</span>
+        </div>
+        <p class="challenge-desc">Relacione cada aplicação biotecnológica ao seu conceito correspondente.</p>
+        <div class="match-list" id="m3c-list"></div>
+      </div>
+
+      <div class="mission-feedback" id="fb-m3"></div>
+      <div class="mission-actions">
+        <button type="button" class="btn btn-outline" data-go="m2">← Missão 02</button>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-accent" id="verify-m3">Verificar Missão 03 ✓</button>
+          <button type="button" class="btn btn-primary" id="next-m3" data-go="m4" style="display:none;">Avançar para Missão 04 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MISSÃO 4: EVOLUÇÃO E ESPECIAÇÃO ==================== -->
+    <section id="screen-m4" class="screen">
+      <div class="mission-header">
+        <div>
+          <span class="eyebrow">Missão 04 • Aulas 44, 45, 46, 47 e 48</span>
+          <h2>Tribunal Evolutivo e Árvore da Especiação</h2>
+          <p>Identifique cada teoria evolutiva, diferencie órgãos homólogos de análogos e monte a sequência da especiação alopátrica.</p>
+        </div>
+        <div class="mission-meta">
+          <span class="score-chip" id="chip-m4">0 / 20 pts</span>
+          <button type="button" class="hint-toggle" data-hint="hint-m4">📖 Revisão Rápida</button>
+        </div>
+      </div>
+
+      <div class="hint-drawer" id="hint-m4">
+        <h4>Resumo das Aulas 44 a 48</h4>
+        <ul>
+          <li><strong>Evidências:</strong> <em>Órgãos Homólogos</em> = mesma origem embrionária/ancestral comum (ex.: braço humano e nadadeira da baleia). <em>Órgãos Análogos</em> = mesma função, origens diferentes (ex.: asa da ave e asa da borboleta).</li>
+          <li><strong>Teorias:</strong> <em>Fixismo</em> (espécies imutáveis); <em>Lamarckismo</em> (uso e desuso + caracteres adquiridos — incorreto pela genética); <em>Darwinismo</em> (seleção natural sobre variações já existentes); <em>Neodarwinismo</em> (Darwin + Genética: mutações criam novos alelos + recombinação + seleção natural).</li>
+          <li><strong>Especiação Alopátrica:</strong> População original → Isolamento geográfico (barreira física) → Mutações e seleção diferentes → Isolamento reprodutivo (não geram mais descendentes férteis).</li>
+        </ul>
+      </div>
+
+      <!-- 4A: Quem disse isso? -->
+      <div class="challenge-block">
+        <div class="challenge-head">
+          <h3>4A. Quem Defende Essa Ideia?</h3>
+          <span class="pts-tag">8 pontos</span>
+        </div>
+        <p class="challenge-desc">Leia cada frase e marque a teoria evolutiva (ou ideia histórica) correspondente.</p>
+        <div class="classifier-grid" id="m4a-grid"></div>
+      </div>
+
+      <!-- 4B: Homólogos vs Análogos -->
+      <div class="challenge-block">
+        <div class="challenge-head">
+          <h3>4B. Anatomia Comparada: Homólogos × Análogos</h3>
+          <span class="pts-tag">4 pontos</span>
+        </div>
+        <div class="classifier-grid two-col" id="m4b-grid"></div>
+      </div>
+
+      <!-- 4C: Sequenciador da Especiação + Conceito de Espécie -->
+      <div class="challenge-block">
+        <div class="challenge-head">
+          <h3>4C. Montador da Especiação Alopátrica &amp; Conceito de Espécie</h3>
+          <span class="pts-tag">8 pontos</span>
+        </div>
+        <p class="challenge-desc">Primeiro, clique nos 4 cartões na <strong>ordem cronológica correta (1º → 2º → 3º → 4º)</strong> de como surgem novas espécies. Em seguida, responda ao caso do cavalo e do jumento.</p>
+        <div class="seq-controls">
+          <span class="seq-status" id="seq-m4c-status">Selecionadas: 0 de 4</span>
+          <button type="button" class="btn-reset-mini" id="btn-clear-m4c">Limpar ordem</button>
+        </div>
+        <div class="seq-grid" id="m4c-grid"></div>
+        <div class="classifier-grid" id="m4c-extra" style="margin-top:12px;"></div>
+      </div>
+
+      <div class="mission-feedback" id="fb-m4"></div>
+      <div class="mission-actions">
+        <button type="button" class="btn btn-outline" data-go="m3">← Missão 03</button>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-accent" id="verify-m4">Verificar Missão 04 ✓</button>
+          <button type="button" class="btn btn-primary" id="next-m4" data-go="m5" style="display:none;">Avançar para Missão 05 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MISSÃO 5: SNUC CURITIBA/PR E SUSTENTABILIDADE ==================== -->
+    <section id="screen-m5" class="screen">
+      <div class="mission-header">
+        <div>
+          <span class="eyebrow">Missão 05 • Aulas 49 e 50</span>
+          <h2>Gestor Ambiental de Curitiba e do Paraná</h2>
+          <p>Classifique Unidades de Conservação reais do SNUC no Paraná/Curitiba e conecte impactos humanos a soluções sustentáveis.</p>
+        </div>
+        <div class="mission-meta">
+          <span class="score-chip" id="chip-m5">0 / 20 pts</span>
+          <button type="button" class="hint-toggle" data-hint="hint-m5">📖 Revisão Rápida</button>
+        </div>
+      </div>
+
+      <div class="hint-drawer" id="hint-m5">
+        <h4>Resumo das Aulas 49 e 50</h4>
+        <ul>
+          <li><strong>SNUC (Lei nº 9.985/2000):</strong>
+            <strong>Proteção Integral</strong> = preservação rigorosa, só uso indireto (pesquisa, educação ambiental, trilhas controladas; sem moradores). Ex.: <em>Parque Estadual da Serra da Baitaca, Pico Paraná, Campinhos, Vila Velha, Guartelá</em>.
+            <strong>Uso Sustentável</strong> = concilia conservação com presença humana e regras. Ex.: <em>APA do Passaúna, APA do Iraí, RESEX e RPPNMs de Curitiba (Cascatinha, Airumã)</em>.
+          </li>
+          <li><strong>Impactos antrópicos:</strong> impermeabilização do solo (excesso de asfalto) agrava <em>enchentes</em>; esgoto/fertilizantes nos rios causam <em>eutrofização</em> (algas consomem oxigênio e matam peixes); combustíveis fósseis intensificam o <em>efeito estufa</em>.</li>
+          <li><strong>Sustentabilidade:</strong> suprir necessidades atuais sem comprometer as futuras gerações, equilibrando o tripé <strong>ambiental, social e econômico</strong> (economia circular, transição energética, corredores ecológicos).</li>
+        </ul>
+      </div>
+
+      <!-- 5A: Classificador SNUC Curitiba/PR -->
+      <div class="challenge-block">
+        <div class="challenge-head">
+          <h3>5A. Classificador SNUC — Curitiba, RMC e Paraná</h3>
+          <span class="pts-tag">10 pontos</span>
+        </div>
+        <p class="challenge-desc">Indique se cada Unidade de Conservação abaixo pertence ao grupo de <strong>Proteção Integral</strong> ou de <strong>Uso Sustentável</strong>.</p>
+        <div class="classifier-grid" id="m5a-grid"></div>
+      </div>
+
+      <!-- 5B: Impactos Ambientais e Sustentabilidade -->
+      <div class="challenge-block">
+        <div class="challenge-head">
+          <h3>5B. Diagnóstico de Impactos e Soluções Sustentáveis</h3>
+          <span class="pts-tag">10 pontos</span>
+        </div>
+        <p class="challenge-desc">Associe cada situação urbana ou ambiental à explicação ou solução científica correta.</p>
+        <div class="match-list" id="m5b-list"></div>
+      </div>
+
+      <div class="mission-feedback" id="fb-m5"></div>
+      <div class="mission-actions">
+        <button type="button" class="btn btn-outline" data-go="m4">← Missão 04</button>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-accent" id="verify-m5">Verificar Missão 05 ✓</button>
+          <button type="button" class="btn btn-primary" id="next-m5" data-go="cert" style="display:none;">Gerar Comprovante Final 🏆</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TELA FINAL: COMPROVANTE E CÓDIGO ==================== -->
+    <section id="screen-cert" class="screen">
+      <div class="cert-card">
+        <div class="cert-banner">
+          <div>
+            <div style="font-family:var(--font-mono); font-size:0.74rem; letter-spacing:0.08em; opacity:0.88;">COLÉGIO PINHEIROS • CIÊNCIAS 9º ANO • 3º TRIMESTRE</div>
+            <h2>Comprovante de Recuperação</h2>
+          </div>
+          <div class="cert-grade-box">
+            <div class="cert-grade-big" id="cert-nota10">0,0</div>
+            <div class="cert-grade-sub" id="cert-nota2">Equivalente: 0,00 / 2,00 pts</div>
+          </div>
+        </div>
+
+        <div class="cert-body">
+          <div class="cert-identity">
+            <div class="id-tile"><span>Estudante</span><strong id="cert-nome">—</strong></div>
+            <div class="id-tile"><span>Turma</span><strong id="cert-turma">—</strong></div>
+            <div class="id-tile"><span>Conclusão / Tempo</span><strong id="cert-time">—</strong></div>
+          </div>
+
+          <div class="code-vault">
+            <div class="code-vault-label">Código de Autenticação para o Google Classroom</div>
+            <div class="auth-code-display" id="cert-code">PIN9-...</div>
+            <p style="font-size:0.82rem; color:#cbd8d0;">
+              Copie este código e cole no <strong>Formulário de Entrega do Google Classroom</strong> exatamente com o mesmo nome cadastrado acima. O professor validará o código automaticamente.
+            </p>
+            <div class="cert-actions no-print">
+              <button type="button" class="btn btn-accent" id="btn-copy-code">📋 Copiar Código</button>
+              <button type="button" class="btn btn-primary" id="btn-copy-report">📄 Copiar Relatório Completo</button>
+              <button type="button" class="btn btn-outline" id="btn-print-cert">🖨️ Salvar / Imprimir PDF</button>
+              <a class="btn btn-primary" id="btn-go-forms-exp" href="#" target="_blank" rel="noopener" style="display:none; background:#135b8a;">📤 Abrir Formulário de Entrega</a>
+            </div>
+            <span class="copy-toast" id="copy-toast"></span>
+          </div>
+
+          <div>
+            <h3 style="font-family:var(--font-display); font-size:1.05rem; margin-bottom:10px;">Detalhamento por Missão</h3>
+            <table class="cert-table">
+              <thead>
+                <tr>
+                  <th>Missão / Conteúdo</th>
+                  <th style="text-align:center;">Tentativas</th>
+                  <th style="text-align:center;">Pontuação</th>
+                </tr>
+              </thead>
+              <tbody id="cert-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="./config_links.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // COMPARTILHADO COM validador_professor.html (NÃO ALTERAR SEM SINCRONIZAR)
+      // =========================================================================
+      const AUTH_SALT = 'PINHEIROS-CI9-3TRI-2026-PR';
+
+      function normalizeNameKey(raw) {
+        const cleaned = String(raw || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toUpperCase()
+          .replace(/[^A-Z\s]/g, ' ')
+          .trim()
+          .replace(/\s+/g, ' ');
+        if (!cleaned) return '';
+        const parts = cleaned.split(' ');
+        if (parts.length === 1) return parts[0];
+        return parts[0] + '_' + parts[parts.length - 1];
+      }
+
+      function fnvHash36(str, seed) {
+        let h = seed >>> 0;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619) >>> 0;
+        }
+        return h.toString(36).toUpperCase().padStart(7, '0').slice(-4);
+      }
+
+      function generateAuthCode(name, turma, scores, attempts, minutes) {
+        const t = turma === 'B' ? 'B' : 'A';
+        const sArr = scores.map(n => Math.max(0, Math.min(20, Math.round(n))));
+        const aArr = attempts.map(n => Math.max(1, Math.min(9, Math.round(n))));
+        const mins = Math.max(1, Math.min(99, Math.round(minutes)));
+        const total = sArr.reduce((a, b) => a + b, 0);
+
+        // Pack 5 scores (each 0..20, base 21) into base36
+        let packedS = 0;
+        for (let i = 0; i < 5; i++) packedS = packedS * 21 + sArr[i];
+        const sCode = packedS.toString(36).toUpperCase().padStart(5, '0');
+
+        // Pack 5 attempts (1..9 -> 0..8, base 9) + mins (0..99)
+        let packedA = 0;
+        for (let i = 0; i < 5; i++) packedA = packedA * 9 + (aArr[i] - 1);
+        const aCode = (packedA * 100 + mins).toString(36).toUpperCase().padStart(5, '0');
+
+        const core = `${t}-${String(total).padStart(3, '0')}-${sCode}-${aCode}`;
+        const sigScore = fnvHash36(`${AUTH_SALT}|CORE|${core}`, 2166136261);
+        const nameKey = normalizeNameKey(name);
+        const sigName = fnvHash36(`${AUTH_SALT}|NAME|${nameKey}|${sigScore}`, 3735928559);
+
+        return `PIN9-${core}-${sigScore}${sigName}`;
+      }
+
+      // =========================================================================
+      // DADOS PEDAGÓGICOS DAS 5 MISSÕES (AULAS 35 A 50)
+      // =========================================================================
+      const DNA_TEMPLATE = ['A', 'C', 'G', 'T', 'T', 'A', 'C', 'G'];
+      const DNA_PAIR = { A: 'T', T: 'A', C: 'G', G: 'C' };
+      const BASES_CYCLE = ['A', 'T', 'C', 'G'];
+
+      const M1B_ITEMS = [
+        {
+          id: 'm1b_0',
+          prompt: 'Membrana dupla com poros que protege o DNA e controla trocas com o citoplasma:',
+          options: ['Carioteca (envoltório nuclear)', 'Nucléolo', 'Cromatina', 'Ribossomo'],
+          answer: 'Carioteca (envoltório nuclear)'
+        },
+        {
+          id: 'm1b_1',
+          prompt: 'Região densa no interior do núcleo responsável pela fabricação de ribossomos:',
+          options: ['Carioteca (envoltório nuclear)', 'Nucléolo', 'Cromatina', 'Centríolo'],
+          answer: 'Nucléolo'
+        },
+        {
+          id: 'm1b_2',
+          prompt: 'Conjunto de cromossomos de uma célula somática humana saudável (cariótipo diploide 2n):',
+          options: [
+            '23 cromossomos desemparelhados',
+            '46 cromossomos em 23 pares (22 autossômicos + XX ou XY)',
+            '92 cromossomos espalhados sem membrana',
+            '44 cromossomos sem par sexual'
+          ],
+          answer: '46 cromossomos em 23 pares (22 autossômicos + XX ou XY)'
+        }
+      ];
+
+      const M1C_ITEMS = [
+        { id: 'rad_0', title: 'Sinal de Wi-Fi e Ondas de Rádio', sub: 'Comunicação diária doméstica', answer: 'nao', fbOk: 'Baixa energia: não arranca elétrons nem quebra o DNA.', fbErr: 'Wi-Fi e rádio têm baixa energia (Não-Ionizante).' },
+        { id: 'rad_1', title: 'Raios-X (Radiografia)', sub: 'Diagnóstico por imagem hospitalar', answer: 'ion', fbOk: 'Alta energia: exige blindagem de chumbo para o técnico.', fbErr: 'Raios-X são radiação Ionizante de alta energia.' },
+        { id: 'rad_2', title: 'Luz Visível', sub: 'Iluminação natural e lâmpadas', answer: 'nao', fbOk: 'Baixa energia: não altera a molécula de DNA.', fbErr: 'A luz visível é radiação Não-Ionizante.' },
+        { id: 'rad_3', title: 'Raios Gama (Radioterapia)', sub: 'Tratamento focado contra células tumorais', answer: 'ion', fbOk: 'Altíssima energia: destrói o DNA de células cancerígenas.', fbErr: 'Raios Gama são altamente Ionizantes.' },
+        { id: 'rad_4', title: 'Micro-ondas', sub: 'Aquecimento de alimentos', answer: 'nao', fbOk: 'Aquece a água nos alimentos sem quebrar o DNA.', fbErr: 'Micro-ondas são Não-Ionizantes.' },
+        { id: 'rad_5', title: 'Ultravioleta (UV) Extremo', sub: 'Exposição solar intensa sem proteção', answer: 'ion', fbOk: 'Pode provocar mutações no DNA das células da pele.', fbErr: 'O UV extremo é Ionizante e pode induzir mutações.' }
+      ];
+
+      const M2A_ITEMS = [
+        { id: 'div_0', title: 'Origina 2 células-filhas geneticamente idênticas, mantendo 2n → 2n (46 cromossomos em humanos).', answer: 'mitose', fbOk: 'Correto! Mitose é divisão equacional.', fbErr: '2 células idênticas com mesmo nº de cromossomos = Mitose.' },
+        { id: 'div_1', title: 'Ocorre apenas nas gônadas (testículos e ovários) para formar gametas (espermatozoides e óvulos).', answer: 'meiose', fbOk: 'Correto! Meiose forma gametas haploides.', fbErr: 'Formação de gametas nas gônadas = Meiose.' },
+        { id: 'div_2', title: 'Apresenta crossing-over (troca de trechos entre cromossomos homólogos), gerando alta variabilidade genética.', answer: 'meiose', fbOk: 'Correto! Crossing-over ocorre na Meiose I.', fbErr: 'Crossing-over é exclusivo da Meiose.' },
+        { id: 'div_3', title: 'É o processo responsável pelo crescimento do corpo e pela cicatrização de um corte na pele.', answer: 'mitose', fbOk: 'Correto! Regeneração e crescimento dependem da Mitose.', fbErr: 'Crescimento e cicatrização de tecidos somáticos = Mitose.' },
+        { id: 'div_4', title: 'Reduz o número de cromossomos pela metade (2n → n), gerando 4 células-filhas variadas.', answer: 'meiose', fbOk: 'Correto! Meiose é divisão reducional (4 células n).', fbErr: 'Divisão reducional que gera 4 células n = Meiose.' }
+      ];
+
+      // Displayed scrambled, correct chronological order: profase, metafase, anafase, telofase
+      const M2B_PHASES = [
+        { id: 'anafase', title: 'Anáfase', desc: 'As cromátides-irmãs se separam e são puxadas para polos opostos da célula.' },
+        { id: 'profase', title: 'Prófase', desc: 'A cromatina se condensa formando cromossomos visíveis e a carioteca se desfaz.' },
+        { id: 'telofase', title: 'Telófase', desc: 'Dois novos núcleos se reconstituem e a célula se divide em duas (citocinese).' },
+        { id: 'metafase', title: 'Metáfase', desc: 'Os cromossomos atingem máxima condensação e se alinham no centro (placa equatorial).' }
+      ];
+      const M2B_ORDER = ['profase', 'metafase', 'anafase', 'telofase'];
+
+      const M2C_ITEMS = [
+        {
+          id: 'rep_0',
+          title: 'Uma estrela-do-mar regenera um novo indivíduo inteiro a partir de um braço perdido.',
+          sub: 'Sem gametas → descendentes são clones idênticos.',
+          choices: [
+            { val: 'assexuada', label: 'Reprodução Assexuada (sem variabilidade)' },
+            { val: 'sexuada', label: 'Reprodução Sexuada (alta variabilidade)' }
+          ],
+          answer: 'assexuada',
+          fbOk: 'Correto! Fragmentação sem gametas gera clones.',
+          fbErr: 'Sem gametas e gerando clones = Reprodução Assexuada.'
+        },
+        {
+          id: 'rep_1',
+          title: 'Um espermatozoide (n = 23) fecunda um óvulo (n = 23), formando um zigoto (2n = 46).',
+          sub: 'Mistura de material genético paterno e materno.',
+          choices: [
+            { val: 'assexuada', label: 'Reprodução Assexuada (clones)' },
+            { val: 'sexuada', label: 'Reprodução Sexuada (gera variabilidade)' }
+          ],
+          answer: 'sexuada',
+          fbOk: 'Correto! Fecundação de gametas gera variabilidade genética.',
+          fbErr: 'União de gametas (n + n → 2n) = Reprodução Sexuada.'
+        }
+      ];
+
+      const PUNNETT_CYCLE = ['AA', 'Aa', 'aa'];
+      const PUNNETT_EXPECTED = ['AA', 'Aa', 'Aa', 'aa'];
+
+      const M3A_QS = [
+        {
+          id: 'p_alb',
+          prompt: 'Chance de nascer uma criança albina (aa):',
+          options: ['0%', '25% (1 em 4)', '50% (2 em 4)', '75% (3 em 4)'],
+          answer: '25% (1 em 4)'
+        },
+        {
+          id: 'p_norm',
+          prompt: 'Chance de nascer criança com pigmentação normal (AA ou Aa):',
+          options: ['25% (1 em 4)', '50% (2 em 4)', '75% (3 em 4)', '100% (4 em 4)'],
+          answer: '75% (3 em 4)'
+        },
+        {
+          id: 'p_class',
+          prompt: 'Como é classificado o genótipo dos pais (Aa)?',
+          options: ['Homozigoto dominante', 'Heterozigoto (híbrido)', 'Homozigoto recessivo'],
+          answer: 'Heterozigoto (híbrido)'
+        }
+      ];
+
+      const M3B_ITEMS = [
+        {
+          id: 'm3b_0',
+          prompt: 'Na geração F2 de Mendel (cruzamento de ervilhas híbridas Vv × Vv), qual foi a proporção fenotípica observada?',
+          options: ['100% amarelas : 0% verdes', '3 amarelas : 1 verde (75% : 25%)', '1 amarela : 1 verde (50% : 50%)', '1 amarela : 3 verdes'],
+          answer: '3 amarelas : 1 verde (75% : 25%)'
+        },
+        {
+          id: 'm3b_1',
+          prompt: 'Um indivíduo com dois alelos recessivos iguais (vv) é chamado de:',
+          options: ['Homozigoto dominante', 'Heterozigoto', 'Homozigoto recessivo', 'Transgênico'],
+          answer: 'Homozigoto recessivo'
+        }
+      ];
+
+      const M3C_ITEMS = [
+        {
+          id: 'm3c_0',
+          prompt: 'Bactérias que receberam o gene humano para fabricar insulina em larga escala (ou milho/soja Bt):',
+          options: ['Organismo Transgênico (OGM)', 'Clonagem', 'CRISPR-Cas9'],
+          answer: 'Organismo Transgênico (OGM)'
+        },
+        {
+          id: 'm3c_1',
+          prompt: 'Produção de cópias geneticamente idênticas de uma célula ou organismo (ex.: ovelha Dolly):',
+          options: ['Organismo Transgênico (OGM)', 'Clonagem', 'CRISPR-Cas9'],
+          answer: 'Clonagem'
+        },
+        {
+          id: 'm3c_2',
+          prompt: 'Ferramenta de edição gênica que atua como "tesoura molecular" para cortar e corrigir trechos específicos do DNA:',
+          options: ['Organismo Transgênico (OGM)', 'Clonagem', 'CRISPR-Cas9'],
+          answer: 'CRISPR-Cas9'
+        }
+      ];
+
+      const M4A_ITEMS = [
+        {
+          id: 'evo_0',
+          title: '"Todas as espécies vivas foram criadas prontas e permanecem totalmente imutáveis ao longo do tempo."',
+          answer: 'fixismo',
+          fbOk: 'Correto! Essa era a visão do Fixismo, superada pelo registro fóssil.',
+          fbErr: 'Espécies imutáveis = Fixismo.'
+        },
+        {
+          id: 'evo_1',
+          title: '"As girafas esticaram o pescoço pelo esforço de alcançar folhas altas (uso) e transmitiram esse pescoço esticado aos filhotes."',
+          answer: 'lamarck',
+          fbOk: 'Correto! Lei do Uso e Desuso + Caracteres Adquiridos (Lamarckismo).',
+          fbErr: 'Esforço em vida passado aos filhos = Lamarckismo.'
+        },
+        {
+          id: 'evo_2',
+          title: '"Já existiam variações naturais na população; os indivíduos mais adaptados ao ambiente sobrevivem e deixam mais descendentes."',
+          answer: 'darwin',
+          fbOk: 'Correto! Mecanismo da Seleção Natural de Darwin e Wallace.',
+          fbErr: 'Seleção ambiental de variações pré-existentes = Darwinismo.'
+        },
+        {
+          id: 'evo_3',
+          title: '"Mutações no DNA (fonte primária de novos alelos) e recombinação gênica geram variabilidade, que depois é filtrada pela Seleção Natural."',
+          answer: 'neodarwin',
+          fbOk: 'Correto! A Teoria Sintética (Neodarwinismo) une Darwin + Genética.',
+          fbErr: 'União de mutações/genética + Seleção Natural = Neodarwinismo.'
+        }
+      ];
+
+      const M4B_ITEMS = [
+        {
+          id: 'anat_0',
+          title: 'Braço humano, nadadeira da baleia e asa do morcego',
+          sub: 'Mesma arquitetura óssea e mesma origem embrionária, apesar de funções diferentes.',
+          choices: [
+            { val: 'homologo', label: 'Órgãos Homólogos' },
+            { val: 'analogo', label: 'Órgãos Análogos' }
+          ],
+          answer: 'homologo',
+          fbOk: 'Correto! Mesma origem embrionária indica ancestralidade comum.',
+          fbErr: 'Mesma origem embrionária/óssea = Órgãos Homólogos.'
+        },
+        {
+          id: 'anat_1',
+          title: 'Asa de uma ave e asa de uma borboleta',
+          sub: 'Mesma função adaptativa (voo), mas origens embrionárias totalmente diferentes.',
+          choices: [
+            { val: 'homologo', label: 'Órgãos Homólogos' },
+            { val: 'analogo', label: 'Órgãos Análogos' }
+          ],
+          answer: 'analogo',
+          fbOk: 'Correto! Mesma função sem parentesco próximo = Análogos.',
+          fbErr: 'Mesma função com origens embrionárias diferentes = Órgãos Análogos.'
+        }
+      ];
+
+      const M4C_STEPS = [
+        { id: 's3', title: 'Diferenciação Genética', desc: 'Em ambientes distintos, cada grupo acumula mutações e sofre seleção natural própria ao longo de milhares de anos.' },
+        { id: 's1', title: 'População Original', desc: 'Uma população ancestral comum ocupa o mesmo território contínuo e troca genes livremente.' },
+        { id: 's4', title: 'Isolamento Reprodutivo', desc: 'Os grupos mudam tanto que não conseguem mais cruzar e gerar descendentes férteis → surgem duas novas espécies.' },
+        { id: 's2', title: 'Isolamento Geográfico', desc: 'Uma barreira física (grande rio, cadeia de montanhas ou mar) separa a população em dois grupos.' }
+      ];
+      const M4C_ORDER = ['s1', 's2', 's3', 's4'];
+
+      const M4C_EXTRA = {
+        id: 'esp_burro',
+        title: 'Um cavalo e uma jumenta podem cruzar e gerar o burro/mula, que é estéril. Pelo conceito biológico de espécie, cavalo e jumento são:',
+        sub: 'Lembre-se do critério de descendentes férteis.',
+        choices: [
+          { val: 'mesma', label: 'Da mesma espécie' },
+          { val: 'diferentes', label: 'De espécies diferentes (pois o híbrido é estéril)' }
+        ],
+        answer: 'diferentes',
+        fbOk: 'Correto! Para pertencer à mesma espécie biológica, os descendentes precisam ser férteis.',
+        fbErr: 'Como o burro/mula é estéril, cavalo e jumento são espécies diferentes.'
+      };
+
+      const M5A_ITEMS = [
+        { id: 'uc_0', title: 'Parque Estadual da Serra da Baitaca (Piraquara/Quatro Barras)', sub: 'Abriga o Morro do Anhangava; apenas pesquisa científica, educação ambiental e trilhas controladas (sem moradores).', answer: 'integral', fbOk: 'Correto! Parques Estaduais são de Proteção Integral.', fbErr: 'Preservação total com uso apenas indireto = Proteção Integral.' },
+        { id: 'uc_1', title: 'APA do Passaúna (vizinha a Santa Felicidade) e APA do Iraí', sub: 'Protegem mananciais de água conciliando moradias e chácaras sob regras (vetando indústrias poluentes).', answer: 'sustentavel', fbOk: 'Correto! APAs pertencem ao Uso Sustentável.', fbErr: 'APAs permitem ocupação humana controlada = Uso Sustentável.' },
+        { id: 'uc_2', title: 'Parque Estadual do Pico Paraná e Parque Estadual de Vila Velha', sub: 'Áreas públicas de preservação rigorosa da natureza no Paraná, proibindo caça e extração de madeira.', answer: 'integral', fbOk: 'Correto! Uso indireto exclusivo = Proteção Integral.', fbErr: 'Parques Estaduais são Unidades de Proteção Integral.' },
+        { id: 'uc_3', title: 'Reserva Extrativista (RESEX)', sub: 'Comunidades tradicionais (ribeirinhos, caiçaras, extrativistas) coletam frutos e castanhas sem desmatar.', answer: 'sustentavel', fbOk: 'Correto! RESEX concilia conservação e uso tradicional.', fbErr: 'Permite extrativismo tradicional planejado = Uso Sustentável.' },
+        { id: 'uc_4', title: 'RPPNMs de Curitiba (como RPPNM Cascatinha e RPPNM Airumã)', sub: 'Reservas particulares de Floresta com Araucária protegidas perpetuamente dentro da cidade (categoria RPPN do SNUC).', answer: 'sustentavel', fbOk: 'Correto! Pelo SNUC, as RPPNs integram o grupo de Uso Sustentável.', fbErr: 'Na Lei do SNUC (e no texto da Aula 49), RPPNs/RPPNMs pertencem ao Uso Sustentável.' }
+      ];
+
+      const M5B_ITEMS = [
+        {
+          id: 'm5b_0',
+          prompt: 'Substituir áreas verdes por excesso de asfalto e concreto (impermeabilização do solo):',
+          options: [
+            'Reduz a infiltração da água da chuva e agrava enchentes urbanas',
+            'Aumenta a produção de oxigênio nos rios',
+            'Elimina a poluição atmosférica',
+            'Transforma a cidade em Unidade de Proteção Integral'
+          ],
+          answer: 'Reduz a infiltração da água da chuva e agrava enchentes urbanas'
+        },
+        {
+          id: 'm5b_1',
+          prompt: 'Lançamento de esgoto sem tratamento e excesso de fertilizantes em rios e represas:',
+          options: [
+            'Eutrofização: proliferação excessiva de algas que consomem o oxigênio da água e matam peixes',
+            'Reflorestamento automático das matas ciliares',
+            'Aumento da biodiversidade aquática nativa',
+            'Redução imediata do efeito estufa'
+          ],
+          answer: 'Eutrofização: proliferação excessiva de algas que consomem o oxigênio da água e matam peixes'
+        },
+        {
+          id: 'm5b_2',
+          prompt: 'Queima intensa de combustíveis fósseis (petróleo, carvão) e desmatamento:',
+          options: [
+            'Resfriam permanentemente os oceanos',
+            'Liberam CO₂ e intensificam o efeito estufa e as mudanças climáticas',
+            'Restauram a Floresta com Araucária',
+            'Impedem a ocorrência de secas prolongadas'
+          ],
+          answer: 'Liberam CO₂ e intensificam o efeito estufa e as mudanças climáticas'
+        },
+        {
+          id: 'm5b_3',
+          prompt: 'Prática que propõe reduzir, reutilizar, consertar e reciclar materiais, diminuindo o descarte de lixo:',
+          options: ['Economia circular', 'Monocultura intensiva', 'Impermeabilização urbana', 'Fixismo ecológico'],
+          answer: 'Economia circular'
+        },
+        {
+          id: 'm5b_4',
+          prompt: 'Definição de Desenvolvimento Sustentável (tripé ambiental, social e econômico):',
+          options: [
+            'Explorar todos os recursos hoje sem pensar no amanhã',
+            'Atender às necessidades atuais sem comprometer a capacidade das futuras gerações suprirem as suas',
+            'Paralisar toda atividade humana e fechar todas as cidades',
+            'Substituir parques naturais por estacionamentos asfaltados'
+          ],
+          answer: 'Atender às necessidades atuais sem comprometer a capacidade das futuras gerações suprirem as suas'
+        }
+      ];
+
+      // =========================================================================
+      // ESTADO DA SESSÃO (SALVO EM LOCALSTORAGE)
+      // =========================================================================
+      const STORAGE_KEY = 'pinheiros_rec_3tri_v1';
+
+      let state = {
+        started: false,
+        name: '',
+        turma: '',
+        startTs: 0,
+        finishTs: 0,
+        currentScreen: 'start',
+        missions: {
+          m1: { done: false, score: 0, attempts: 0 },
+          m2: { done: false, score: 0, attempts: 0 },
+          m3: { done: false, score: 0, attempts: 0 },
+          m4: { done: false, score: 0, attempts: 0 },
+          m5: { done: false, score: 0, attempts: 0 }
+        },
+        answers: {
+          dna: Array(8).fill(''),
+          selects: {},
+          pills: {},
+          seq_m2b: [],
+          punnett: ['', '', '', ''],
+          seq_m4c: []
+        }
+      };
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.missions && parsed.answers) {
+            state = Object.assign(state, parsed);
+          }
+        } catch (e) {}
+      }
+
+      // =========================================================================
+      // RENDERIZADORES DOS DESAFIOS INTERATIVOS
+      // =========================================================================
+      function renderDNA() {
+        const grid = document.getElementById('dna-grid');
+        grid.innerHTML = '';
+        DNA_TEMPLATE.forEach((base, i) => {
+          const col = document.createElement('div');
+          col.className = 'dna-col';
+          const val = state.answers.dna[i] || '';
+          col.innerHTML = `
+            <div class="dna-template base-${base}" aria-label="Base molde ${base}">${base}</div>
+            <div class="dna-bond" aria-hidden="true"></div>
+            <button type="button" class="dna-slot ${val ? 'filled base-' + val : ''}" data-dna-idx="${i}" aria-label="Posição ${i + 1}: ${val || 'vazia'}">${val || '?'}</button>
+          `;
+          grid.appendChild(col);
+        });
+
+        grid.querySelectorAll('.dna-slot').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.dnaIdx);
+            const cur = state.answers.dna[idx];
+            const next = BASES_CYCLE[(BASES_CYCLE.indexOf(cur) + 1) % BASES_CYCLE.length];
+            state.answers.dna[idx] = next;
+            btn.textContent = next;
+            btn.className = 'dna-slot filled base-' + next;
+            btn.setAttribute('aria-label', `Posição ${idx + 1}: ${next}`);
+            saveState();
+          });
+        });
+      }
+
+      function renderSelectList(containerId, items) {
+        const el = document.getElementById(containerId);
+        el.innerHTML = '';
+        items.forEach(item => {
+          const saved = state.answers.selects[item.id] || '';
+          const row = document.createElement('div');
+          row.className = 'match-row';
+          row.id = 'row-' + item.id;
+
+          const optsHtml = ['<option value="">Selecione...</option>']
+            .concat(item.options.map(o => `<option value="${escapeAttr(o)}" ${saved === o ? 'selected' : ''}>${escapeHtml(o)}</option>`))
+            .join('');
+
+          row.innerHTML = `
+            <div>
+              <div class="classify-text">${escapeHtml(item.prompt)}</div>
+              <div class="item-fb" id="fb-${item.id}"></div>
+            </div>
+            <select class="styled-select" data-sel-id="${item.id}" aria-label="${escapeAttr(item.prompt)}">${optsHtml}</select>
+          `;
+          el.appendChild(row);
+        });
+
+        el.querySelectorAll('select').forEach(sel => {
+          sel.addEventListener('change', () => {
+            state.answers.selects[sel.dataset.selId] = sel.value;
+            const row = document.getElementById('row-' + sel.dataset.selId);
+            if (row) row.classList.remove('is-ok', 'is-err');
+            saveState();
+          });
+        });
+      }
+
+      function renderPillCards(containerId, items, defaultChoices) {
+        const el = document.getElementById(containerId);
+        el.innerHTML = '';
+        items.forEach(item => {
+          const choices = item.choices || defaultChoices;
+          const saved = state.answers.pills[item.id] || '';
+          const card = document.createElement('div');
+          card.className = 'classify-card';
+          card.id = 'card-' + item.id;
+
+          const btnsHtml = choices.map(c =>
+            `<button type="button" class="choice-pill ${saved === c.val ? 'selected' : ''}" data-pill-id="${item.id}" data-pill-val="${c.val}">${escapeHtml(c.label)}</button>`
+          ).join('');
+
+          card.innerHTML = `
+            <div>
+              <div class="classify-text">${escapeHtml(item.title)}</div>
+              ${item.sub ? `<div class="classify-sub">${escapeHtml(item.sub)}</div>` : ''}
+            </div>
+            <div class="pill-choices">${btnsHtml}</div>
+            <div class="item-fb" id="fb-${item.id}"></div>
+          `;
+          el.appendChild(card);
+        });
+
+        el.querySelectorAll('.choice-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.pillId;
+            const val = btn.dataset.pillVal;
+            state.answers.pills[id] = val;
+            const card = document.getElementById('card-' + id);
+            card.classList.remove('is-ok', 'is-err');
+            card.querySelectorAll('.choice-pill').forEach(b => b.classList.toggle('selected', b.dataset.pillVal === val));
+            saveState();
+          });
+        });
+      }
+
+      function renderSequencer(containerId, statusId, items, stateKey) {
+        const el = document.getElementById(containerId);
+        el.innerHTML = '';
+        const picked = state.answers[stateKey] || [];
+
+        items.forEach(item => {
+          const pos = picked.indexOf(item.id);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'seq-card' + (pos >= 0 ? ' picked' : '');
+          btn.dataset.seqId = item.id;
+          btn.innerHTML = `
+            <span class="seq-badge">${pos >= 0 ? (pos + 1) : '•'}</span>
+            <div class="seq-card-title">${escapeHtml(item.title)}</div>
+            <div class="seq-card-desc">${escapeHtml(item.desc)}</div>
+          `;
+          btn.addEventListener('click', () => {
+            const arr = state.answers[stateKey];
+            const idx = arr.indexOf(item.id);
+            if (idx >= 0) {
+              arr.splice(idx, 1);
+            } else {
+              arr.push(item.id);
+            }
+            saveState();
+            renderSequencer(containerId, statusId, items, stateKey);
+          });
+          el.appendChild(btn);
+        });
+
+        document.getElementById(statusId).textContent = `Selecionadas: ${picked.length} de ${items.length}`;
+      }
+
+      function renderPunnett() {
+        document.querySelectorAll('.punnett-cell-btn').forEach(btn => {
+          const idx = Number(btn.dataset.cell);
+          const val = state.answers.punnett[idx] || '';
+          const genoSpan = btn.querySelector('.p-geno');
+          const phenoSpan = btn.querySelector('.p-pheno');
+          genoSpan.textContent = val || '?';
+          phenoSpan.textContent = val === 'aa' ? 'Albino' : (val ? 'Normal' : 'Clique');
+          btn.className = 'punnett-cell-btn' + (val ? ' filled' : '');
+        });
+      }
+
+      function setupPunnettClicks() {
+        document.querySelectorAll('.punnett-cell-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.cell);
+            const cur = state.answers.punnett[idx];
+            const next = PUNNETT_CYCLE[(PUNNETT_CYCLE.indexOf(cur) + 1) % PUNNETT_CYCLE.length];
+            state.answers.punnett[idx] = next;
+            saveState();
+            renderPunnett();
+          });
+        });
+      }
+
+      // =========================================================================
+      // VERIFICAÇÃO E PONTUAÇÃO DE CADA MISSÃO (20 PTS CADA)
+      // =========================================================================
+      function finalizeMission(mKey, rawPoints, totalPossible, errorsList) {
+        const m = state.missions[mKey];
+        m.attempts += 1;
+
+        const fb = document.getElementById('fb-' + mKey);
+        const nextBtn = document.getElementById('next-' + mKey);
+
+        if (rawPoints === totalPossible) {
+          // Pontuação com ajuste suave por tentativas extras (mínimo 12/20)
+          const penalty = Math.max(0, (m.attempts - 1) * 2);
+          const earned = Math.max(12, 20 - penalty);
+          if (!m.done || earned > m.score) {
+            m.score = earned;
+          }
+          m.done = true;
+
+          // Verifica se concluiu todas as 5 missões
+          const allDone = ['m1', 'm2', 'm3', 'm4', 'm5'].every(k => state.missions[k].done);
+          if (allDone && !state.finishTs) {
+            state.finishTs = Date.now();
+          }
+
+          fb.className = 'mission-feedback show success';
+          fb.innerHTML = `✅ <strong>Missão concluída com 100% de precisão!</strong> Você conquistou <strong>${m.score} / 20 pontos</strong> (${m.attempts}ª tentativa). ${allDone ? 'Todas as 5 missões foram seladas — seu Comprovante Final está liberado!' : 'Clique no botão verde para avançar!'}`;
+          nextBtn.style.display = 'inline-flex';
+        } else {
+          // Salva pontuação parcial atual caso ainda não tenha finalizado
+          if (!m.done) {
+            m.score = Math.round((rawPoints / totalPossible) * 20);
+          }
+          fb.className = 'mission-feedback show warning';
+          fb.innerHTML = `⚠️ <strong>Acertos nesta tentativa: ${rawPoints} de ${totalPossible} pontos.</strong> Revise os itens destacados em vermelho (você pode abrir a <em>Revisão Rápida</em> no topo) e clique em <strong>Verificar</strong> novamente para concluir a missão!${errorsList.length ? '<br><span style="font-size:0.82rem; font-weight:500;">' + errorsList.join(' • ') + '</span>' : ''}`;
+        }
+
+        saveState();
+        updateHUD();
+      }
+
+      function verifyM1() {
+        let pts = 0;
+        const notes = [];
+
+        // 1A: 8 DNA bases (1 pt each = 8 pts)
+        let dnaOk = 0;
+        document.querySelectorAll('.dna-slot').forEach(btn => {
+          const i = Number(btn.dataset.dnaIdx);
+          const expected = DNA_PAIR[DNA_TEMPLATE[i]];
+          const ok = state.answers.dna[i] === expected;
+          btn.classList.remove('is-ok', 'is-err');
+          btn.classList.add(ok ? 'is-ok' : 'is-err');
+          if (ok) dnaOk++;
+        });
+        pts += dnaOk;
+        if (dnaOk < 8) notes.push(`DNA: ${dnaOk}/8 bases corretas`);
+
+        // 1B: 3 selects (2 pts each = 6 pts)
+        let bOk = 0;
+        M1B_ITEMS.forEach(item => {
+          const ok = state.answers.selects[item.id] === item.answer;
+          const row = document.getElementById('row-' + item.id);
+          row.classList.remove('is-ok', 'is-err');
+          row.classList.add(ok ? 'is-ok' : 'is-err');
+          const fb = document.getElementById('fb-' + item.id);
+          fb.textContent = ok ? '✓ Correto!' : '✗ Revise a estrutura do núcleo/cariótipo na Revisão Rápida.';
+          if (ok) bOk++;
+        });
+        pts += bOk * 2;
+        if (bOk < 3) notes.push(`Núcleo/Cariótipo: ${bOk}/3`);
+
+        // 1C: 6 radiations (1 pt each = 6 pts)
+        let cOk = 0;
+        M1C_ITEMS.forEach(item => {
+          const ok = state.answers.pills[item.id] === item.answer;
+          const card = document.getElementById('card-' + item.id);
+          card.classList.remove('is-ok', 'is-err');
+          card.classList.add(ok ? 'is-ok' : 'is-err');
+          document.getElementById('fb-' + item.id).textContent = ok ? ('✓ ' + item.fbOk) : ('✗ ' + item.fbErr);
+          if (ok) cOk++;
+        });
+        pts += cOk;
+        if (cOk < 6) notes.push(`Radiações: ${cOk}/6`);
+
+        finalizeMission('m1', pts, 20, notes);
+      }
+
+      function verifyM2() {
+        let pts = 0;
+        const notes = [];
+
+        // 2A: 5 Mitose/Meiose cards (2 pts each = 10 pts)
+        let aOk = 0;
+        M2A_ITEMS.forEach(item => {
+          const ok = state.answers.pills[item.id] === item.answer;
+          const card = document.getElementById('card-' + item.id);
+          card.classList.remove('is-ok', 'is-err');
+          card.classList.add(ok ? 'is-ok' : 'is-err');
+          document.getElementById('fb-' + item.id).textContent = ok ? ('✓ ' + item.fbOk) : ('✗ ' + item.fbErr);
+          if (ok) aOk++;
+        });
+        pts += aOk * 2;
+        if (aOk < 5) notes.push(`Mitose × Meiose: ${aOk}/5`);
+
+        // 2B: 4 phases sequence (6 pts total: 1.5 rounded -> 6 if all 4 right, else count exact matches)
+        const picked = state.answers.seq_m2b;
+        let seqOk = 0;
+        document.querySelectorAll('#m2b-grid .seq-card').forEach(card => {
+          const id = card.dataset.seqId;
+          const expectedPos = M2B_ORDER.indexOf(id);
+          const actualPos = picked.indexOf(id);
+          const ok = actualPos === expectedPos;
+          card.classList.remove('is-ok', 'is-err');
+          card.classList.add(ok ? 'is-ok' : 'is-err');
+          if (ok) seqOk++;
+        });
+        const seqPts = seqOk === 4 ? 6 : Math.floor((seqOk / 4) * 5);
+        pts += seqPts;
+        if (seqOk < 4) notes.push(`Ordem da Mitose: ${seqOk}/4 fases na posição certa (lembre: Pró-Meta-Ana-Tel)`);
+
+        // 2C: 2 reproduction cards (2 pts each = 4 pts)
+        let cOk = 0;
+        M2C_ITEMS.forEach(item => {
+          const ok = state.answers.pills[item.id] === item.answer;
+          const card = document.getElementById('card-' + item.id);
+          card.classList.remove('is-ok', 'is-err');
+          card.classList.add(ok ? 'is-ok' : 'is-err');
+          document.getElementById('fb-' + item.id).textContent = ok ? ('✓ ' + item.fbOk) : ('✗ ' + item.fbErr);
+          if (ok) cOk++;
+        });
+        pts += cOk * 2;
+        if (cOk < 2) notes.push(`Reprodução: ${cOk}/2`);
+
+        finalizeMission('m2', pts, 20, notes);
+      }
+
+      function verifyM3() {
+        let pts = 0;
+        const notes = [];
+
+        // 3A Punnett cells (4 cells × 1 pt = 4 pts)
+        let pCellsOk = 0;
+        document.querySelectorAll('.punnett-cell-btn').forEach(btn => {
+          const idx = Number(btn.dataset.cell);
+          const ok = state.answers.punnett[idx] === PUNNETT_EXPECTED[idx];
+          btn.classList.remove('is-ok', 'is-err');
+          btn.classList.add(ok ? 'is-ok' : 'is-err');
+          if (ok) pCellsOk++;
+        });
+        pts += pCellsOk;
+        if (pCellsOk < 4) notes.push(`Grade de Punnett: ${pCellsOk}/4 quadrantes corretos`);
+
+        // 3A Questions (3 selects × 2 pts = 6 pts)
+        let pqOk = 0;
+        M3A_QS.forEach(item => {
+          const ok = state.answers.selects[item.id] === item.answer;
+          const row = document.getElementById('row-' + item.id);
+          row.classList.remove('is-ok', 'is-err');
+          row.classList.add(ok ? 'is-ok' : 'is-err');
+          document.getElementById('fb-' + item.id).textContent = ok ? '✓ Correto!' : '✗ Confira a contagem nos 4 quadrantes (cada quadrante = 25%).';
+          if (ok) pqOk++;
+        });
+        pts += pqOk * 2;
+        if (pqOk < 3) notes.push(`Probabilidades de Punnett: ${pqOk}/3`);
+
+        // 3B Mendel vocab (2 selects × 2 pts = 4 pts)
+        let bOk = 0;
+        M3B_ITEMS.forEach(item => {
+          const ok = state.answers.selects[item.id] === item.answer;
+          const row = document.getElementById('row-' + item.id);
+          row.classList.remove('is-ok', 'is-err');
+          row.classList.add(ok ? 'is-ok' : 'is-err');
+          document.getElementById('fb-' + item.id).textContent = ok ? '✓ Correto!' : '✗ Revise a 1ª Lei de Mendel na Revisão Rápida.';
+          if (ok) bOk++;
+        });
+        pts += bOk * 2;
+        if (bOk < 2) notes.push(`Conceitos de Mendel: ${bOk}/2`);
+
+        // 3C Biotech (3 selects × 2 pts = 6 pts)
+        let cOk = 0;
+        M3C_ITEMS.forEach(item => {
+          const ok = state.answers.selects[item.id] === item.answer;
+          const row = document.getElementById('row-' + item.id);
+          row.classList.remove('is-ok', 'is-err');
+          row.classList.add(ok ? 'is-ok' : 'is-err');
+          document.getElementById('fb-' + item.id).textContent = ok ? '✓ Correto!' : '✗ Revise Transgênicos, Clonagem e CRISPR.';
+          if (ok) cOk++;
+        });
+        pts += cOk * 2;
+        if (cOk < 3) notes.push(`Biotecnologia: ${cOk}/3`);
+
+        finalizeMission('m3', pts, 20, notes);
+      }
+
+      function verifyM4() {
+        let pts = 0;
+        const notes = [];
+
+        // 4A Theories (4 cards × 2 pts = 8 pts)
+        let aOk = 0;
+        M4A_ITEMS.forEach(item => {
+          const ok = state.answers.pills[item.id] === item.answer;
+          const card = document.getElementById('card-' + item.id);
+          card.classList.remove('is-ok', 'is-err');
+          card.classList.add(ok ? 'is-ok' : 'is-err');
+          document.getElementById('fb-' + item.id).textContent = ok ? ('✓ ' + item.fbOk) : ('✗ ' + item.fbErr);
+          if (ok) aOk++;
+        });
+        pts += aOk * 2;
+        if (aOk < 4) notes.push(`Teorias Evolutivas: ${aOk}/4`);
+
+        // 4B Homologos vs Analogos (2 cards × 2 pts = 4 pts)
+        let bOk = 0;
+        M4B_ITEMS.forEach(item => {
+          const ok = state.answers.pills[item.id] === item.answer;
+          const card = document.getElementById('card-' + item.id);
+          card.classList.remove('is-ok', 'is-err');
+          card.classList.add(ok ? 'is-ok' : 'is-err');
+          document.getElementById('fb-' + item.id).textContent = ok ? ('✓ ' + item.fbOk) : ('✗ ' + item.fbErr);
+          if (ok) bOk++;
+        });
+        pts += bOk * 2;
+        if (bOk < 2) notes.push(`Anatomia Comparada: ${bOk}/2`);
+
+        // 4C Speciation sequence (6 pts) + extra species concept (2 pts) = 8 pts
+        const picked = state.answers.seq_m4c;
+        let seqOk = 0;
+        document.querySelectorAll('#m4c-grid .seq-card').forEach(card => {
+          const id = card.dataset.seqId;
+          const expectedPos = M4C_ORDER.indexOf(id);
+          const actualPos = picked.indexOf(id);
+          const ok = actualPos === expectedPos;
+          card.classList.remove('is-ok', 'is-err');
+          card.classList.add(ok ? 'is-ok' : 'is-err');
+          if (ok) seqOk++;
+        });
+        const seqPts = seqOk === 4 ? 6 : Math.floor((seqOk / 4) * 5);
+        pts += seqPts;
+        if (seqOk < 4) notes.push(`Ordem da Especiação: ${seqOk}/4 etapas corretas`);
+
+        const extraOk = state.answers.pills[M4C_EXTRA.id] === M4C_EXTRA.answer;
+        const extraCard = document.getElementById('card-' + M4C_EXTRA.id);
+        extraCard.classList.remove('is-ok', 'is-err');
+        extraCard.classList.add(extraOk ? 'is-ok' : 'is-err');
+        document.getElementById('fb-' + M4C_EXTRA.id).textContent = extraOk ? ('✓ ' + M4C_EXTRA.fbOk) : ('✗ ' + M4C_EXTRA.fbErr);
+        if (extraOk) pts += 2;
+        else notes.push('Conceito de espécie biológica: revise');
+
+        finalizeMission('m4', pts, 20, notes);
+      }
+
+      function verifyM5() {
+        let pts = 0;
+        const notes = [];
+
+        // 5A SNUC Curitiba/PR (5 cards × 2 pts = 10 pts)
+        let aOk = 0;
+        M5A_ITEMS.forEach(item => {
+          const ok = state.answers.pills[item.id] === item.answer;
+          const card = document.getElementById('card-' + item.id);
+          card.classList.remove('is-ok', 'is-err');
+          card.classList.add(ok ? 'is-ok' : 'is-err');
+          document.getElementById('fb-' + item.id).textContent = ok ? ('✓ ' + item.fbOk) : ('✗ ' + item.fbErr);
+          if (ok) aOk++;
+        });
+        pts += aOk * 2;
+        if (aOk < 5) notes.push(`Classificador SNUC: ${aOk}/5`);
+
+        // 5B Impacts & Sustainability (5 selects × 2 pts = 10 pts)
+        let bOk = 0;
+        M5B_ITEMS.forEach(item => {
+          const ok = state.answers.selects[item.id] === item.answer;
+          const row = document.getElementById('row-' + item.id);
+          row.classList.remove('is-ok', 'is-err');
+          row.classList.add(ok ? 'is-ok' : 'is-err');
+          document.getElementById('fb-' + item.id).textContent = ok ? '✓ Correto!' : '✗ Revise Impactos e Sustentabilidade na Revisão Rápida.';
+          if (ok) bOk++;
+        });
+        pts += bOk * 2;
+        if (bOk < 5) notes.push(`Impactos & Sustentabilidade: ${bOk}/5`);
+
+        finalizeMission('m5', pts, 20, notes);
+      }
+
+      // =========================================================================
+      // NAVEGAÇÃO, HUD E CERTIFICADO FINAL
+      // =========================================================================
+      function getTotalScore() {
+        return ['m1', 'm2', 'm3', 'm4', 'm5'].reduce((acc, k) => acc + state.missions[k].score, 0);
+      }
+
+      function allMissionsDone() {
+        return ['m1', 'm2', 'm3', 'm4', 'm5'].every(k => state.missions[k].done);
+      }
+
+      function updateHUD() {
+        const total = getTotalScore();
+        document.getElementById('hud-score').textContent = `${total}/100`;
+
+        if (state.started) {
+          document.getElementById('hud-student').style.display = 'inline-flex';
+          document.getElementById('hud-name').textContent = `${state.name} (9º ${state.turma})`;
+          document.getElementById('btn-reset-session').style.display = 'inline-block';
+        } else {
+          document.getElementById('hud-student').style.display = 'none';
+          document.getElementById('btn-reset-session').style.display = 'none';
+        }
+
+        ['m1', 'm2', 'm3', 'm4', 'm5'].forEach(k => {
+          const m = state.missions[k];
+          const tab = document.querySelector(`.stamp-tab[data-go="${k}"]`);
+          tab.disabled = !state.started;
+          tab.classList.toggle('done', m.done);
+          tab.classList.toggle('active', state.currentScreen === k);
+          document.getElementById('st-' + k).textContent = m.done ? `✓ ${m.score}` : (m.attempts ? `${m.score}` : '—');
+          document.getElementById('chip-' + k).textContent = `${m.score} / 20 pts`;
+          const nextBtn = document.getElementById('next-' + k);
+          if (nextBtn) nextBtn.style.display = m.done ? 'inline-flex' : 'none';
+        });
+
+        const certTab = document.querySelector('.stamp-tab[data-go="cert"]');
+        const ready = state.started && allMissionsDone();
+        certTab.disabled = !ready;
+        certTab.classList.toggle('done', ready);
+        certTab.classList.toggle('active', state.currentScreen === 'cert');
+        document.getElementById('st-cert').textContent = ready ? '🏆' : '🔒';
+      }
+
+      function renderCertificate() {
+        const scores = ['m1', 'm2', 'm3', 'm4', 'm5'].map(k => state.missions[k].score);
+        const attempts = ['m1', 'm2', 'm3', 'm4', 'm5'].map(k => Math.max(1, state.missions[k].attempts));
+        const total = scores.reduce((a, b) => a + b, 0);
+        const elapsedMin = Math.max(1, Math.round(((state.finishTs || Date.now()) - (state.startTs || Date.now())) / 60000));
+        const authCode = generateAuthCode(state.name, state.turma, scores, attempts, elapsedMin);
+
+        document.getElementById('cert-nome').textContent = state.name;
+        document.getElementById('cert-turma').textContent = `9º Ano ${state.turma}`;
+        const dt = new Date(state.finishTs || Date.now());
+        document.getElementById('cert-time').textContent = `${dt.toLocaleDateString('pt-BR')} (${elapsedMin} min)`;
+        document.getElementById('cert-nota10').textContent = (total / 10).toFixed(1).replace('.', ',');
+        document.getElementById('cert-nota2').textContent = `Equivalente: ${(total / 50).toFixed(2).replace('.', ',')} / 2,00 pts`;
+        document.getElementById('cert-code').textContent = authCode;
+
+        const labels = [
+          'Missão 01 — Núcleo, DNA e Radiações (Aulas 35–37)',
+          'Missão 02 — Mitose, Meiose e Reprodução (Aulas 38–40)',
+          'Missão 03 — 1ª Lei de Mendel, Punnett e Biotecnologia (Aulas 41–43)',
+          'Missão 04 — Evolução, Neodarwinismo e Especiação (Aulas 44–48)',
+          'Missão 05 — SNUC (Curitiba/PR) e Sustentabilidade (Aulas 49–50)'
+        ];
+        const tbody = document.getElementById('cert-tbody');
+        tbody.innerHTML = labels.map((lbl, idx) => `
+          <tr>
+            <td>${lbl}</td>
+            <td class="mono">${attempts[idx]}ª</td>
+            <td class="mono">${scores[idx]} / 20</td>
+          </tr>
+        `).join('') + `
+          <tr style="background:var(--pine-tint); font-weight:800;">
+            <td>TOTAL GERAL</td>
+            <td class="mono">—</td>
+            <td class="mono">${total} / 100</td>
+          </tr>
+        `;
+      }
+
+      function goToScreen(target) {
+        if (target !== 'start' && !state.started) return;
+        if (target === 'cert' && !allMissionsDone()) return;
+
+        state.currentScreen = target;
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('visible'));
+        document.getElementById('screen-' + target).classList.add('visible');
+
+        if (target === 'cert') renderCertificate();
+        saveState();
+        updateHUD();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // =========================================================================
+      // UTILITÁRIOS E INICIALIZAÇÃO
+      // =========================================================================
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+      function escapeAttr(s) { return escapeHtml(s); }
+
+      function copyText(text, msg) {
+        const toast = document.getElementById('copy-toast');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            toast.textContent = msg;
+            setTimeout(() => { toast.textContent = ''; }, 3500);
+          }).catch(() => fallbackCopy(text, msg));
+        } else {
+          fallbackCopy(text, msg);
+        }
+      }
+
+      function fallbackCopy(text, msg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        const toast = document.getElementById('copy-toast');
+        toast.textContent = msg;
+        setTimeout(() => { toast.textContent = ''; }, 3500);
+      }
+
+      function init() {
+        loadState();
+
+        // Renderizar todos os blocos interativos
+        renderDNA();
+        renderSelectList('m1b-list', M1B_ITEMS);
+        renderPillCards('m1c-grid', M1C_ITEMS, [
+          { val: 'nao', label: 'Não-Ionizante (Baixa Energia)' },
+          { val: 'ion', label: 'Ionizante (Altera DNA)' }
+        ]);
+
+        renderPillCards('m2a-grid', M2A_ITEMS, [
+          { val: 'mitose', label: 'Mitose' },
+          { val: 'meiose', label: 'Meiose' }
+        ]);
+        renderSequencer('m2b-grid', 'seq-m2b-status', M2B_PHASES, 'seq_m2b');
+        renderPillCards('m2c-grid', M2C_ITEMS, []);
+
+        setupPunnettClicks();
+        renderPunnett();
+        renderSelectList('m3a-questions', M3A_QS);
+        renderSelectList('m3b-list', M3B_ITEMS);
+        renderSelectList('m3c-list', M3C_ITEMS);
+
+        renderPillCards('m4a-grid', M4A_ITEMS, [
+          { val: 'fixismo', label: 'Fixismo' },
+          { val: 'lamarck', label: 'Lamarckismo' },
+          { val: 'darwin', label: 'Darwinismo' },
+          { val: 'neodarwin', label: 'Neodarwinismo' }
+        ]);
+        renderPillCards('m4b-grid', M4B_ITEMS, []);
+        renderSequencer('m4c-grid', 'seq-m4c-status', M4C_STEPS, 'seq_m4c');
+        renderPillCards('m4c-extra', [M4C_EXTRA], []);
+
+        renderPillCards('m5a-grid', M5A_ITEMS, [
+          { val: 'integral', label: 'Proteção Integral' },
+          { val: 'sustentavel', label: 'Uso Sustentável' }
+        ]);
+        renderSelectList('m5b-list', M5B_ITEMS);
+
+        // Eventos da tela inicial
+        const nomeInput = document.getElementById('input-nome');
+        if (state.name) nomeInput.value = state.name;
+        document.querySelectorAll('.turma-btn').forEach(btn => {
+          if (state.turma === btn.dataset.turma) btn.classList.add('selected');
+          btn.addEventListener('click', () => {
+            state.turma = btn.dataset.turma;
+            document.querySelectorAll('.turma-btn').forEach(b => b.classList.toggle('selected', b.dataset.turma === state.turma));
+          });
+        });
+
+        document.getElementById('btn-start').addEventListener('click', () => {
+          const nome = nomeInput.value.trim().replace(/\s+/g, ' ');
+          const err = document.getElementById('start-err');
+          if (nome.length < 5 || nome.split(' ').length < 2) {
+            err.textContent = 'Por favor, digite seu nome e sobrenome completos.';
+            nomeInput.focus();
+            return;
+          }
+          if (!state.turma) {
+            err.textContent = 'Selecione sua turma (9º Ano A ou 9º Ano B).';
+            return;
+          }
+          err.textContent = '';
+          state.name = nome;
+          state.started = true;
+          if (!state.startTs) state.startTs = Date.now();
+          saveState();
+          goToScreen('m1');
+        });
+
+        // Navegação geral
+        document.querySelectorAll('[data-go]').forEach(el => {
+          el.addEventListener('click', () => goToScreen(el.dataset.go));
+        });
+
+        // Drawers de revisão
+        document.querySelectorAll('.hint-toggle').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const box = document.getElementById(btn.dataset.hint);
+            box.classList.toggle('open');
+          });
+        });
+
+        // Botões limpar
+        document.getElementById('btn-clear-dna').addEventListener('click', () => {
+          state.answers.dna = Array(8).fill('');
+          saveState();
+          renderDNA();
+        });
+        document.getElementById('btn-clear-m2b').addEventListener('click', () => {
+          state.answers.seq_m2b = [];
+          saveState();
+          renderSequencer('m2b-grid', 'seq-m2b-status', M2B_PHASES, 'seq_m2b');
+        });
+        document.getElementById('btn-clear-m4c').addEventListener('click', () => {
+          state.answers.seq_m4c = [];
+          saveState();
+          renderSequencer('m4c-grid', 'seq-m4c-status', M4C_STEPS, 'seq_m4c');
+        });
+
+        // Verificadores
+        document.getElementById('verify-m1').addEventListener('click', verifyM1);
+        document.getElementById('verify-m2').addEventListener('click', verifyM2);
+        document.getElementById('verify-m3').addEventListener('click', verifyM3);
+        document.getElementById('verify-m4').addEventListener('click', verifyM4);
+        document.getElementById('verify-m5').addEventListener('click', verifyM5);
+
+        // Ações do certificado
+        document.getElementById('btn-copy-code').addEventListener('click', () => {
+          const code = document.getElementById('cert-code').textContent;
+          copyText(code, '✓ Código copiado! Agora cole no formulário do Google Classroom.');
+        });
+        document.getElementById('btn-copy-report').addEventListener('click', () => {
+          const code = document.getElementById('cert-code').textContent;
+          const total = getTotalScore();
+          const report = [
+            'RECUPERAÇÃO 3º TRIMESTRE — CIÊNCIAS 9º ANO (COLÉGIO PINHEIROS)',
+            `Estudante: ${state.name} | Turma: 9º Ano ${state.turma}`,
+            `Pontuação: ${total}/100 (Nota: ${(total / 10).toFixed(1).replace('.', ',')} | Equiv. 2,0: ${(total / 50).toFixed(2).replace('.', ',')})`,
+            `Missões: M1=${state.missions.m1.score}/20 | M2=${state.missions.m2.score}/20 | M3=${state.missions.m3.score}/20 | M4=${state.missions.m4.score}/20 | M5=${state.missions.m5.score}/20`,
+            `Código de Autenticação: ${code}`
+          ].join('\n');
+          copyText(report, '✓ Relatório completo copiado!');
+        });
+        document.getElementById('btn-print-cert').addEventListener('click', () => window.print());
+
+        // Trocar aluno (limpa localStorage)
+        document.getElementById('btn-reset-session').addEventListener('click', () => {
+          if (confirm('Deseja limpar o progresso salvo neste aparelho para iniciar com outro estudante?')) {
+            localStorage.removeItem(STORAGE_KEY);
+            window.location.reload();
+          }
+        });
+
+        // Link opcional do formulário de entrega
+        const cfg = window.RECUPERACAO_LINKS || {};
+        if (cfg.FORMS_ENTREGA) {
+          const btnF = document.getElementById('btn-go-forms-exp');
+          if (btnF) {
+            btnF.href = cfg.FORMS_ENTREGA;
+            btnF.style.display = 'inline-flex';
+          }
+        }
+
+        // Restaura tela salva se já iniciou
+        if (state.started && state.currentScreen && state.currentScreen !== 'start') {
+          goToScreen(state.currentScreen);
+        } else {
+          updateHUD();
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>

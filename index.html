@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ciências 9º Ano - Portal Unificado</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <header>
+        <button id="mobile-menu-btn" class="mobile-btn">
+            <span class="icon">☰</span>
+        </button>
+        <div class="logo">
+            <h1>Ciências 9º Ano</h1>
+            <span id="trimester-badge">3º Trimestre</span>
+        </div>
+
+        <div class="trimester-selector" id="trimester-selector" role="tablist">
+            <button class="tri-btn" data-tri="2" role="tab" aria-selected="false">2º Tri (Fís/Quím)</button>
+            <button class="tri-btn active" data-tri="3" role="tab" aria-selected="true">3º Tri (Bio/Gen)</button>
+            <a class="rec-nav-btn" href="recuperacao/index.html" title="Acessar Atividades Online de Recuperação do 3º Trimestre">🏆 Recuperação 3º Tri</a>
+        </div>
+
+        <div class="header-actions">
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Pesquisar nas aulas...">
+            </div>
+            <button id="theme-toggle" class="theme-btn">
+                <span class="icon">🌓</span> Modo Escuro
+            </button>
+        </div>
+    </header>
+
+    <div class="app-container">
+        <div id="sidebar-overlay" class="overlay"></div>
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2 id="sidebar-title">Aulas - 3º Trimestre</h2>
+                <div class="sidebar-tri-toggle">
+                    <button class="side-tri-btn" data-tri="2">2º Trimestre</button>
+                    <button class="side-tri-btn active" data-tri="3">3º Trimestre</button>
+                </div>
+                <a class="sidebar-rec-link" href="recuperacao/index.html">🏆 Recuperação 3º Trimestre →</a>
+            </div>
+            <ul id="lesson-list">
+                <!-- Lista de aulas injetada via JS -->
+            </ul>
+        </aside>
+
+        <main class="main-content" id="main-content">
+            <div class="welcome-screen">
+                <h2 id="welcome-title">Bem-vindo ao conteúdo do 3º Trimestre!</h2>
+                <p id="welcome-subtitle">Selecione uma aula no menu lateral para começar seus estudos sobre Genética, Biologia Celular e Evolução.</p>
+                <div class="rec-welcome-card">
+                    <div class="rec-welcome-badge">RECUPERAÇÃO 3º TRIMESTRE • AULAS 35 A 50</div>
+                    <h3>Atividades Online de Recuperação</h3>
+                    <p>Acesse a <strong>Central de Recuperação</strong> para realizar o <strong>Escape Room Científico</strong> ou a <strong>Expedição Interativa</strong> e gerar seu código de entrega para o Google Classroom.</p>
+                    <div class="rec-welcome-actions">
+                        <a class="rec-cta-primary" href="recuperacao/index.html">🏆 Abrir Central de Recuperação →</a>
+                        <a class="rec-cta-secondary" href="recuperacao/escape-room.html">🔐 Escape Room</a>
+                        <a class="rec-cta-secondary" href="recuperacao/expedicao.html">🧪 Expedição Científica</a>
+                    </div>
+                </div>
+            </div>
+            <div id="lesson-content"></div>
+        </main>
+    </div>
+
+    <script src="conteudo.js"></script>
+    <script src="diagrams.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

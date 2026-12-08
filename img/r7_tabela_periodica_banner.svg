@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" width="100%" height="100%">
+  <rect width="800" height="200" rx="12" fill="#022c22"/>
+  <g transform="translate(100, 40)">
+    <rect x="0" y="0" width="60" height="60" fill="#10b981" rx="4"/>
+    <text x="30" y="35" fill="#ffffff" font-family="system-ui, sans-serif" font-size="24" font-weight="bold" text-anchor="middle">H</text>
+    <rect x="70" y="65" width="60" height="60" fill="#3b82f6" rx="4"/>
+    <text x="100" y="100" fill="#ffffff" font-family="system-ui, sans-serif" font-size="24" font-weight="bold" text-anchor="middle">Na</text>
+    <rect x="140" y="65" width="60" height="60" fill="#f59e0b" rx="4"/>
+    <text x="170" y="100" fill="#ffffff" font-family="system-ui, sans-serif" font-size="24" font-weight="bold" text-anchor="middle">Mg</text>
+  </g>
+  <g transform="translate(500, 40)">
+    <rect x="0" y="0" width="60" height="60" fill="#8b5cf6" rx="4"/>
+    <text x="30" y="35" fill="#ffffff" font-family="system-ui, sans-serif" font-size="24" font-weight="bold" text-anchor="middle">O</text>
+    <rect x="70" y="0" width="60" height="60" fill="#ec4899" rx="4"/>
+    <text x="100" y="35" fill="#ffffff" font-family="system-ui, sans-serif" font-size="24" font-weight="bold" text-anchor="middle">F</text>
+    <rect x="140" y="0" width="60" height="60" fill="#64748b" rx="4"/>
+    <text x="170" y="35" fill="#ffffff" font-family="system-ui, sans-serif" font-size="24" font-weight="bold" text-anchor="middle">Ne</text>
+  </g>
+  <text x="400" y="110" fill="#ffffff" font-family="system-ui, sans-serif" font-size="28" font-weight="bold" text-anchor="middle" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5)">TABELA PERIÓDICA</text>
+</svg>

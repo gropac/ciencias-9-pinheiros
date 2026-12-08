@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0a0a"/>
+      <stop offset="100%" stop-color="#171717"/>
+    </linearGradient>
+
+    <!-- Wave gradient -->
+    <linearGradient id="wave" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ec4899" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Particle Glow -->
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fcd34d" stop-opacity="1"/>
+      <stop offset="50%" stop-color="#fbbf24" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="400" rx="12" fill="url(#bg)"/>
+
+  <!-- Title -->
+  <text x="400" y="50" fill="#ffffff" font-family="system-ui, sans-serif" font-size="24" font-weight="bold" text-anchor="middle" letter-spacing="2">DUALIDADE ONDA-PARTÍCULA</text>
+  <text x="400" y="80" fill="#a3a3a3" font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">A luz se comporta como onda eletromagnética e como fluxo de fótons</text>
+
+  <!-- Split View Graphic -->
+  
+  <!-- Left Side: Wave -->
+  <g transform="translate(0, 150)">
+    <text x="200" y="-30" fill="#ec4899" font-family="system-ui, sans-serif" font-size="18" font-weight="bold" text-anchor="middle">Onda Eletromagnética</text>
+    
+    <path d="M 0 50 C 50 -50, 150 -50, 200 50 C 250 150, 350 150, 400 50" fill="none" stroke="url(#wave)" stroke-width="6" stroke-linecap="round"/>
+    
+    <!-- Wave lines -->
+    <line x1="50" y1="50" x2="350" y2="50" stroke="#ffffff" stroke-opacity="0.2" stroke-dasharray="4"/>
+  </g>
+
+  <!-- Center divider fading out -->
+  <path d="M 400 120 L 400 320" stroke="#ffffff" stroke-opacity="0.3" stroke-width="1" stroke-dasharray="2"/>
+  
+  <!-- Right Side: Particles (Photons) -->
+  <g transform="translate(400, 150)">
+    <text x="200" y="-30" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="18" font-weight="bold" text-anchor="middle">Fótons (Partículas)</text>
+    
+    <!-- Trail indicating movement -->
+    <line x1="20" y1="50" x2="380" y2="50" stroke="#fbbf24" stroke-opacity="0.2" stroke-width="2" stroke-dasharray="10 5"/>
+    
+    <!-- Photons -->
+    <circle cx="80" cy="50" r="15" fill="url(#glow)"/>
+    <circle cx="80" cy="50" r="4" fill="#ffffff"/>
+    <path d="M 60 50 Q 80 30, 100 50 Q 80 70, 60 50" fill="none" stroke="#fcd34d" stroke-opacity="0.5" stroke-width="1"/>
+
+    <circle cx="180" cy="20" r="20" fill="url(#glow)"/>
+    <circle cx="180" cy="20" r="5" fill="#ffffff"/>
+    <path d="M 155 20 Q 180 -5, 205 20 Q 180 45, 155 20" fill="none" stroke="#fcd34d" stroke-opacity="0.5" stroke-width="1"/>
+
+    <circle cx="280" cy="80" r="15" fill="url(#glow)"/>
+    <circle cx="280" cy="80" r="4" fill="#ffffff"/>
+    <path d="M 260 80 Q 280 60, 300 80 Q 280 100, 260 80" fill="none" stroke="#fcd34d" stroke-opacity="0.5" stroke-width="1"/>
+  </g>
+
+  <!-- Central merge visual -->
+  <circle cx="400" cy="200" r="40" fill="#0a0a0a" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2"/>
+  <text x="400" y="205" fill="#ffffff" font-family="system-ui, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">LUZ</text>
+</svg>

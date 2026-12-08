@@ -1,0 +1,84 @@
+<?xml version="1.0"?>
+<svg width="800" height="400" xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg" display="block">
+ <defs>
+  <!-- Fundo escuro compatível com dark mode -->
+  <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+   <stop offset="0%" stop-color="#0f172a"/>
+   <stop offset="100%" stop-color="#1e293b"/>
+  </linearGradient>
+  <!-- Efeito do espelho -->
+  <linearGradient id="mirror" x1="0%" y1="0%" x2="0%" y2="100%">
+   <stop offset="0%" stop-color="#94a3b8" stop-opacity="0.9"/>
+   <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.4"/>
+  </linearGradient>
+  <!-- Grid sutil -->
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+   <path d="m40,0l-40,0l0,40" fill="none" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.06" id="svg_1"/>
+  </pattern>
+  <!-- Seta amarela para raio incidente -->
+  <marker id="arrow-in" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+   <path d="m0,0l10,5l-10,5l0,-10z" fill="#fde047" id="svg_2"/>
+  </marker>
+  <!-- Seta azul para raio refletido -->
+  <marker id="arrow-out" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+   <path d="m0,0l10,5l-10,5l0,-10z" fill="#60a5fa" id="svg_3"/>
+  </marker>
+ </defs>
+ <!-- Fundo -->
+ <!-- Título -->
+ <!-- Espelho Plano -->
+ <!-- Trás do espelho (hachuras) -->
+ <!-- Label do espelho -->
+ <!-- Linha Normal (tracejada, perpendicular ao espelho) -->
+ <!-- Raio Incidente (amarelo) - vem de cima-esquerda -->
+ <!-- Label -->
+ <!-- Raio Refletido (azul) - vai para cima-direita -->
+ <!-- Label -->
+ <!-- Ângulo de Incidência (i) - à esquerda da normal -->
+ <!-- Ângulo de Reflexão (r) - à direita da normal -->
+ <!-- Ponto de incidência destacado -->
+ <!-- Legenda inferior -->
+ <g class="layer">
+  <title>Layer 1</title>
+  <rect width="800" height="400" rx="16" fill="url(#bg)" id="svg_4"/>
+  <rect width="800" height="400" rx="16" fill="url(#grid)" id="svg_5" x="0" y="0"/>
+  <text x="400" y="48" fill="#f8fafc" font-family="Outfit, system-ui, sans-serif" font-size="26" font-weight="800" text-anchor="middle" letter-spacing="1" id="svg_6">REFLEXÃO DA LUZ</text>
+  <text x="400" y="76" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" id="svg_7">O ângulo de incidência é igual ao ângulo de reflexão  (i = r)</text>
+  <rect x="200" y="300" width="400" height="12" fill="url(#mirror)" rx="2" id="svg_8"/>
+  <line x1="210" y1="312" x2="200" y2="324" stroke="#475569" stroke-width="2" id="svg_9"/>
+  <line x1="230" y1="312" x2="220" y2="324" stroke="#475569" stroke-width="2" id="svg_10"/>
+  <line x1="250" y1="312" x2="240" y2="324" stroke="#475569" stroke-width="2" id="svg_11"/>
+  <line x1="270" y1="312" x2="260" y2="324" stroke="#475569" stroke-width="2" id="svg_12"/>
+  <line x1="290" y1="312" x2="280" y2="324" stroke="#475569" stroke-width="2" id="svg_13"/>
+  <line x1="310" y1="312" x2="300" y2="324" stroke="#475569" stroke-width="2" id="svg_14"/>
+  <line x1="330" y1="312" x2="320" y2="324" stroke="#475569" stroke-width="2" id="svg_15"/>
+  <line x1="350" y1="312" x2="340" y2="324" stroke="#475569" stroke-width="2" id="svg_16"/>
+  <line x1="370" y1="312" x2="360" y2="324" stroke="#475569" stroke-width="2" id="svg_17"/>
+  <line x1="390" y1="312" x2="380" y2="324" stroke="#475569" stroke-width="2" id="svg_18"/>
+  <line x1="410" y1="312" x2="400" y2="324" stroke="#475569" stroke-width="2" id="svg_19"/>
+  <line x1="430" y1="312" x2="420" y2="324" stroke="#475569" stroke-width="2" id="svg_20"/>
+  <line x1="450" y1="312" x2="440" y2="324" stroke="#475569" stroke-width="2" id="svg_21"/>
+  <line x1="470" y1="312" x2="460" y2="324" stroke="#475569" stroke-width="2" id="svg_22"/>
+  <line x1="490" y1="312" x2="480" y2="324" stroke="#475569" stroke-width="2" id="svg_23"/>
+  <line x1="510" y1="312" x2="500" y2="324" stroke="#475569" stroke-width="2" id="svg_24"/>
+  <line x1="530" y1="312" x2="520" y2="324" stroke="#475569" stroke-width="2" id="svg_25"/>
+  <line x1="550" y1="312" x2="540" y2="324" stroke="#475569" stroke-width="2" id="svg_26"/>
+  <line x1="570" y1="312" x2="560" y2="324" stroke="#475569" stroke-width="2" id="svg_27"/>
+  <line x1="590" y1="312" x2="580" y2="324" stroke="#475569" stroke-width="2" id="svg_28"/>
+  <text x="620" y="310" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="13" font-style="italic" id="svg_29">Espelho Plano</text>
+  <line x1="400" y1="120" x2="400" y2="300" stroke="#e2e8f0" stroke-width="2" stroke-opacity="0.5" stroke-dasharray="10 6" id="svg_30"/>
+  <text x="400" y="108" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="15" text-anchor="middle" opacity="0.9" id="svg_31">Normal (N)</text>
+  <path stroke="#fde047" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow-in)" d="m200,120l200,180" id="svg_32"/>
+  <text x="170" y="130" fill="#fde047" font-family="Outfit, system-ui, sans-serif" font-size="15" font-weight="700" id="svg_33" transform="matrix(1 0 0 1 -18.2328 -22.0898)">Raio Incidente</text>
+  <line x1="400" y1="300" x2="600" y2="120" stroke="#60a5fa" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow-out)" id="svg_34"/>
+  <text x="570" y="130" fill="#60a5fa" font-family="Outfit, system-ui, sans-serif" font-size="15" font-weight="700" text-anchor="end" id="svg_35" transform="matrix(1 0 0 1 116.41 -35.4137)">Raio Refletido</text>
+  <path d="m355.91,241.55a55,55 0 0 0 44,12" fill="none" stroke="#fde047" stroke-width="2.5" stroke-linecap="round" id="svg_36" transform="rotate(132.418 377.91 247.904)"/>
+  <text x="358" y="278" fill="#fde047" font-family="Outfit, system-ui, sans-serif" font-size="20" font-weight="700" font-style="italic" id="svg_37" transform="matrix(1 0 0 1 11.6549 -48.9408)">i</text>
+  <path d="m400.45,252.93a55,55 0 0 0 44,-12" fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round" id="svg_38" transform="rotate(-136.666 422.45 247.283)"/>
+  <text x="426" y="278" fill="#60a5fa" font-family="Outfit, system-ui, sans-serif" font-size="20" font-weight="700" font-style="italic" id="svg_39" transform="matrix(1 0 0 1 0.426628 -51.8874)">r</text>
+  <circle cx="400" cy="300" r="5" fill="#f8fafc" opacity="0.9" id="svg_40"/>
+  <text x="400" y="370" fill="#64748b" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" id="svg_41">
+    A luz incide no espelho, reflete e volta ao mesmo meio. Os ângulos i e r são iguais.
+  </text>
+ </g>
+</svg>

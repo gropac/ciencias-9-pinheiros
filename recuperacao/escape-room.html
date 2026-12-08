@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escape Room Científico — Recuperação 3º Trimestre | Ciências 9º Ano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f3efe6;
+      --card: #fcfaf5;
+      --inset: #eae4d6;
+      --ink: #13251d;
+      --soft: #43574e;
+      --muted: #6c7d74;
+      --pine: #16593f;
+      --pine-deep: #0e3d2b;
+      --pine-tint: #e3f0e8;
+      --vault: #13251d;
+      --amber: #c75b12;
+      --amber-tint: #fbece0;
+      --cobalt: #135b8a;
+      --cobalt-tint: #e2eff8;
+      --crimson: #a82828;
+      --crimson-tint: #fae6e6;
+      --gold-tint: #fbf3db;
+      --border: #d5cdbc;
+      --border-strong: #b4aa95;
+      --shadow: 0 10px 26px -12px rgba(19, 37, 29, 0.16), 0 1px 3px rgba(19, 37, 29, 0.06);
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(22, 89, 63, 0.07) 1px, transparent 1px);
+      background-size: 22px 22px;
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(252, 250, 245, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 11px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: var(--vault); color: #fde68a;
+      display: grid; place-items: center; font-size: 1.15rem;
+    }
+    .brand-title { font-family: var(--font-display); font-size: 1.02rem; font-weight: 800; line-height: 1.15; }
+    .brand-sub { font-size: 0.73rem; color: var(--soft); font-weight: 600; }
+
+    .hud { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .hud-pill {
+      background: var(--inset); border: 1px solid var(--border); border-radius: 999px;
+      padding: 5px 12px; font-size: 0.78rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .hud-pill code { font-family: var(--font-mono); color: var(--pine); }
+
+    .nav-back {
+      text-decoration: none;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--soft);
+      background: var(--card);
+    }
+    .nav-back:hover { border-color: var(--pine); color: var(--pine); }
+
+    .btn-mini {
+      background: transparent; border: 1px solid var(--border-strong); border-radius: 999px;
+      padding: 5px 10px; font-size: 0.74rem; font-weight: 700; color: var(--soft); cursor: pointer;
+    }
+    .btn-mini:hover { border-color: var(--crimson); color: var(--crimson); background: var(--crimson-tint); }
+
+    .sector-strip {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px 10px;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .sector-tab {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      border-radius: 7px;
+      padding: 7px 9px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .sector-tab:disabled { opacity: 0.48; cursor: not-allowed; }
+    .sector-tab.active { background: var(--vault); border-color: var(--vault); color: #ffffff; }
+    .sector-tab.done:not(.active) { background: var(--pine-tint); border-color: var(--pine); }
+
+    .sector-top {
+      font-family: var(--font-mono); font-size: 0.67rem; font-weight: 700;
+      display: flex; justify-content: space-between; align-items: center; opacity: 0.85;
+    }
+    .sector-name {
+      font-size: 0.77rem; font-weight: 700; margin-top: 2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .shell { max-width: 920px; margin: 24px auto 64px; padding: 0 20px; }
+    .screen { display: none; animation: rise 0.25s ease-out; }
+    .screen.visible { display: block; }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hero-box {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-top: 6px solid var(--vault);
+      border-radius: 18px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.2fr 0.95fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .eyebrow {
+      display: inline-block; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em; color: var(--amber);
+      background: var(--amber-tint); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+    }
+
+    .hero-box h1 { font-family: var(--font-display); font-size: clamp(1.7rem, 3vw, 2.25rem); line-height: 1.12; margin-bottom: 12px; }
+    .hero-box .lead { color: var(--soft); font-size: 0.93rem; margin-bottom: 16px; }
+
+    .phase-preview { list-style: none; display: grid; gap: 8px; }
+    .phase-preview li {
+      font-size: 0.85rem; padding: 8px 11px; background: var(--paper);
+      border: 1px solid var(--border); border-radius: 7px; display: flex; gap: 9px; align-items: baseline;
+    }
+    .phase-preview code { font-family: var(--font-mono); color: var(--amber); font-weight: 700; flex-shrink: 0; }
+
+    .login-card {
+      background: var(--paper); border: 1.5px solid var(--border-strong);
+      border-radius: 12px; padding: 22px;
+    }
+    .login-card h2 { font-family: var(--font-display); font-size: 1.15rem; margin-bottom: 6px; }
+    .login-card .note { font-size: 0.81rem; color: var(--soft); margin-bottom: 14px; }
+
+    .field { margin-bottom: 13px; }
+    .field label { display: block; font-size: 0.81rem; font-weight: 700; margin-bottom: 5px; }
+    .text-input {
+      width: 100%; padding: 11px 13px; border: 1.5px solid var(--border-strong);
+      border-radius: 7px; background: var(--card); font-family: var(--font-body); font-size: 0.94rem; color: var(--ink);
+    }
+    .text-input:focus { outline: none; border-color: var(--pine); box-shadow: 0 0 0 3px rgba(22, 89, 63, 0.14); }
+
+    .turma-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .turma-btn {
+      padding: 10px; border: 1.5px solid var(--border-strong); border-radius: 7px;
+      background: var(--card); font-family: var(--font-body); font-weight: 700; font-size: 0.9rem; cursor: pointer;
+    }
+    .turma-btn.selected { background: var(--vault); border-color: var(--vault); color: #ffffff; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 19px; border-radius: 8px; border: 1.5px solid transparent;
+      font-family: var(--font-body); font-size: 0.91rem; font-weight: 700; cursor: pointer;
+      text-decoration: none; transition: all 0.14s ease;
+    }
+    .btn-primary { background: var(--pine); color: #ffffff; }
+    .btn-primary:hover { background: var(--pine-deep); transform: translateY(-1px); }
+    .btn-accent { background: var(--amber); color: #ffffff; }
+    .btn-accent:hover { background: #a8490b; transform: translateY(-1px); }
+    .btn-outline { background: var(--card); border-color: var(--border-strong); color: var(--ink); }
+    .btn-outline:hover { border-color: var(--pine); color: var(--pine); }
+    .btn-full { width: 100%; }
+
+    .phase-head {
+      background: var(--vault); color: #fcfaf5; border-radius: 14px;
+      padding: 20px 24px; margin-bottom: 18px;
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    .phase-head h2 { font-family: var(--font-display); font-size: 1.5rem; line-height: 1.18; }
+    .phase-head .sub { font-size: 0.85rem; color: #c7d9d0; margin-top: 4px; }
+    .phase-tag {
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+      color: #fde68a; text-transform: uppercase; letter-spacing: 0.06em;
+    }
+
+    .q-card {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 20px 22px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(19, 37, 29, 0.04);
+    }
+    .q-card.gate-card { border-color: var(--amber); border-left: 6px solid var(--amber); }
+    .q-card.lock-card { background: #13251d; color: #f3efe6; border-color: #294c3c; }
+
+    .q-kicker {
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .q-card .q-kicker { color: var(--pine); }
+    .q-card.gate-card .q-kicker { color: var(--amber); }
+    .q-card.lock-card .q-kicker { color: #fde68a; }
+
+    .q-title { font-size: 0.96rem; font-weight: 700; margin-bottom: 14px; line-height: 1.48; }
+    .q-card.lock-card .q-title { color: #fcfaf5; }
+
+    .opt-list { display: grid; gap: 9px; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 11px 14px;
+      border: 1.5px solid var(--border-strong); border-radius: 8px;
+      background: var(--paper); color: var(--ink); font-family: var(--font-body);
+      font-size: 0.88rem; font-weight: 500; cursor: pointer; transition: all 0.12s ease;
+      display: flex; gap: 10px; align-items: flex-start;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--pine); background: var(--pine-tint); }
+    .opt-btn.selected { border-color: var(--pine); background: var(--pine); color: #ffffff; font-weight: 600; }
+    .opt-btn.is-correct { border-color: var(--pine); background: var(--pine-tint); color: var(--pine-deep); font-weight: 700; }
+    .opt-btn.is-wrong { border-color: var(--crimson); background: var(--crimson-tint); color: var(--crimson); font-weight: 700; }
+    .opt-btn:disabled { cursor: default; }
+
+    .opt-letter {
+      font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700;
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: grid; place-items: center; background: rgba(19, 37, 29, 0.08);
+    }
+    .opt-btn.selected .opt-letter { background: rgba(255,255,255,0.22); }
+
+    .lock-input-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+    .lock-input {
+      flex: 1 1 220px; padding: 11px 14px; border-radius: 8px;
+      border: 2px solid rgba(253, 230, 138, 0.45); background: rgba(255,255,255,0.08);
+      color: #fde68a; font-family: var(--font-mono); font-size: 1.05rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .lock-input:focus { outline: none; border-color: #fde68a; }
+    .lock-input::placeholder { color: rgba(255,255,255,0.42); font-size: 0.85rem; letter-spacing: normal; text-transform: none; }
+
+    .q-fb {
+      display: none; margin-top: 12px; padding: 10px 13px; border-radius: 8px;
+      font-size: 0.84rem; font-weight: 600;
+    }
+    .q-fb.show { display: block; }
+    .q-fb.ok { background: var(--pine-tint); border: 1px solid var(--pine); color: var(--pine-deep); }
+    .q-fb.err { background: var(--crimson-tint); border: 1px solid var(--crimson); color: var(--crimson); }
+    .q-card.lock-card .q-fb.err { background: rgba(220, 38, 38, 0.2); border-color: #f87171; color: #fecaca; }
+    .q-card.lock-card .q-fb.ok { background: rgba(34, 197, 94, 0.18); border-color: #4ade80; color: #bbf7d0; }
+
+    /* ESTAÇÃO DE REVISÃO AUTOMÁTICA */
+    .review-station {
+      display: none;
+      background: #eef5fa;
+      border: 2px solid var(--cobalt);
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .review-station.visible { display: block; animation: rise 0.25s ease; }
+    .review-station h3 { font-family: var(--font-display); font-size: 1.3rem; color: var(--cobalt); margin-bottom: 10px; }
+    .review-station ul { padding-left: 18px; display: grid; gap: 7px; font-size: 0.9rem; color: #16364c; margin-bottom: 16px; }
+
+    .phase-banner {
+      display: none; border-radius: 12px; padding: 15px 18px; margin-bottom: 16px;
+      font-size: 0.9rem; font-weight: 600;
+    }
+    .phase-banner.show { display: block; }
+    .phase-banner.ok { background: var(--pine-tint); border: 1.5px solid var(--pine); color: var(--pine-deep); }
+    .phase-banner.warn { background: var(--amber-tint); border: 1.5px solid var(--amber); color: #7a3307; }
+
+    .phase-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+    /* CERTIFICADO FINAL */
+    .cert-card {
+      background: var(--card); border: 2px solid var(--vault); border-radius: 18px;
+      box-shadow: var(--shadow); overflow: hidden;
+    }
+    .cert-banner {
+      background: var(--vault); color: #ffffff; padding: 26px 30px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .cert-banner h2 { font-family: var(--font-display); font-size: 1.7rem; }
+    .cert-grade-box {
+      background: rgba(255,255,255,0.12); border: 1.5px solid rgba(253,230,138,0.45);
+      border-radius: 12px; padding: 10px 18px; text-align: center;
+    }
+    .cert-grade-big { font-family: var(--font-mono); font-size: 1.85rem; font-weight: 700; color: #fde68a; line-height: 1.05; }
+    .cert-grade-sub { font-size: 0.75rem; opacity: 0.92; }
+
+    .cert-body { padding: 26px 30px; display: grid; gap: 20px; }
+    .cert-id-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .id-tile { background: var(--paper); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; }
+    .id-tile span { display: block; font-size: 0.72rem; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+    .id-tile strong { font-size: 0.95rem; }
+
+    .code-vault { background: var(--vault); color: #f3efe6; border-radius: 12px; padding: 20px; display: grid; gap: 10px; }
+    .auth-code {
+      font-family: var(--font-mono); font-size: clamp(1rem, 2.4vw, 1.35rem); font-weight: 700;
+      color: #fde68a; background: rgba(255,255,255,0.08); padding: 12px 14px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.18); word-break: break-all;
+    }
+    .cert-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .copy-toast { font-size: 0.82rem; font-weight: 700; color: #86efac; min-height: 1.2em; }
+
+    .cert-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .cert-table th, .cert-table td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; }
+    .cert-table th { background: var(--inset); font-weight: 700; }
+    .cert-table td.mono { font-family: var(--font-mono); font-weight: 700; text-align: center; }
+
+    @media (max-width: 820px) {
+      .hero-box, .cert-id-grid { grid-template-columns: 1fr; }
+      .sector-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media print {
+      .topbar, .cert-actions, .no-print { display: none !important; }
+      body { background: #ffffff; }
+      .shell { margin: 0; padding: 0; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🔐</div>
+        <div>
+          <div class="brand-title">Escape Room Científico — 9º Ano</div>
+          <div class="brand-sub">Colégio Pinheiros • Recuperação 3º Trimestre (Aulas 35–50)</div>
+        </div>
+      </div>
+      <div class="hud">
+        <a class="nav-back" href="./index.html">← Central</a>
+        <span class="hud-pill" id="hud-stu" style="display:none;"><strong id="hud-name"></strong></span>
+        <span class="hud-pill">Nota: <code id="hud-score">0/100</code></span>
+        <button type="button" class="btn-mini" id="btn-reset" style="display:none;">Trocar aluno</button>
+      </div>
+    </div>
+
+    <nav class="sector-strip" aria-label="Fases do Escape Room">
+      <button class="sector-tab" data-go="f1" disabled><div class="sector-top"><span>FASE 1</span><span id="tb-f1">🔒</span></div><div class="sector-name">DNA &amp; Radiação</div></button>
+      <button class="sector-tab" data-go="f2" disabled><div class="sector-top"><span>FASE 2</span><span id="tb-f2">🔒</span></div><div class="sector-name">Divisão Celular</div></button>
+      <button class="sector-tab" data-go="f3" disabled><div class="sector-top"><span>FASE 3</span><span id="tb-f3">🔒</span></div><div class="sector-name">Mendel &amp; Biotech</div></button>
+      <button class="sector-tab" data-go="f4" disabled><div class="sector-top"><span>FASE 4</span><span id="tb-f4">🔒</span></div><div class="sector-name">Evolução</div></button>
+      <button class="sector-tab" data-go="f5" disabled><div class="sector-top"><span>FASE 5</span><span id="tb-f5">🔒</span></div><div class="sector-name">SNUC Curitiba</div></button>
+      <button class="sector-tab" data-go="cert" disabled><div class="sector-top"><span>FINAL</span><span id="tb-cert">🏆</span></div><div class="sector-name">Comprovante</div></button>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <!-- TELA INICIAL -->
+    <section id="screen-start" class="screen visible">
+      <div class="hero-box">
+        <div>
+          <span class="eyebrow">Opção 1 • Versão Interativa Web</span>
+          <h1>Escape Room Científico do 3º Trimestre</h1>
+          <p class="lead">
+            Você está no Centro de Pesquisas do Paraná e precisa desbloquear <strong>5 setores</strong> (Aulas 35 a 50).
+            Em cada fase há <strong>2 questões avaliativas</strong> (total: 100 pontos = 10,0 / 2,0), um <strong>Portão de Desbloqueio</strong> e, em 3 fases, um <strong>Cadeado Digital</strong>.
+            Se errar um Portão, uma <strong>Estação de Revisão automática</strong> abre para você revisar e tentar novamente!
+          </p>
+          <ul class="phase-preview">
+            <li><code>F1</code> <strong>Laboratório Celular:</strong> Núcleo, Pareamento de DNA (Cadeado) e Radiações</li>
+            <li><code>F2</code> <strong>Central de Divisão:</strong> Mitose, Meiose, Crossing-over e Reprodução</li>
+            <li><code>F3</code> <strong>Detetive Mendeliano:</strong> 1ª Lei de Mendel, Punnett (Cadeado) e OGMs</li>
+            <li><code>F4</code> <strong>Tribunal da Evolução:</strong> Homólogos, Neodarwinismo e Especiação (Cadeado)</li>
+            <li><code>F5</code> <strong>Guardião de Curitiba:</strong> SNUC (Parques/APAs/RPPNMs) e Sustentabilidade</li>
+          </ul>
+        </div>
+
+        <div class="login-card">
+          <h2>Identificação do Estudante</h2>
+          <p class="note">Seu nome completo e turma serão gravados no Código de Autenticação <code>ESC9-...</code>.</p>
+          <div class="field">
+            <label for="inp-nome">Nome completo (sem abreviações)</label>
+            <input type="text" id="inp-nome" class="text-input" placeholder="Ex.: Lucas Henrique Silva" autocomplete="name">
+          </div>
+          <div class="field">
+            <label>Turma</label>
+            <div class="turma-grid">
+              <button type="button" class="turma-btn" data-turma="A">9º Ano A</button>
+              <button type="button" class="turma-btn" data-turma="B">9º Ano B</button>
+            </div>
+          </div>
+          <button type="button" class="btn btn-accent btn-full" id="btn-start">Entrar no Setor 1 →</button>
+          <p id="start-err" style="color:var(--crimson); font-size:0.82rem; font-weight:700; margin-top:8px;"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTAINER DINÂMICO DAS 5 FASES -->
+    <div id="phases-mount"></div>
+
+    <!-- TELA FINAL: COMPROVANTE -->
+    <section id="screen-cert" class="screen">
+      <div class="cert-card">
+        <div class="cert-banner">
+          <div>
+            <div style="font-family:var(--font-mono); font-size:0.74rem; letter-spacing:0.08em; color:#fde68a;">ESCAPE ROOM CONCLUÍDO • CIÊNCIAS 9º ANO • 3º TRIMESTRE</div>
+            <h2>🏆 Missão Cumprida!</h2>
+          </div>
+          <div class="cert-grade-box">
+            <div class="cert-grade-big" id="cert-nota10">0,0</div>
+            <div class="cert-grade-sub" id="cert-nota2">Equivalente: 0,00 / 2,00 pts</div>
+          </div>
+        </div>
+        <div class="cert-body">
+          <div class="cert-id-grid">
+            <div class="id-tile"><span>Estudante</span><strong id="cert-nome">—</strong></div>
+            <div class="id-tile"><span>Turma</span><strong id="cert-turma">—</strong></div>
+            <div class="id-tile"><span>Conclusão / Tempo</span><strong id="cert-time">—</strong></div>
+          </div>
+
+          <div class="code-vault">
+            <div style="font-size:0.76rem; text-transform:uppercase; letter-spacing:0.06em; color:#a4d4bc; font-weight:700;">Código de Autenticação para o Google Classroom</div>
+            <div class="auth-code" id="cert-code">ESC9-...</div>
+            <p style="font-size:0.83rem; color:#cbd8d0;">
+              Copie este código e envie na tarefa/formulário do <strong>Google Classroom</strong> usando o mesmo nome completo cadastrado acima.
+            </p>
+            <div class="cert-actions no-print">
+              <button type="button" class="btn btn-accent" id="btn-copy-code">📋 Copiar Código</button>
+              <button type="button" class="btn btn-primary" id="btn-copy-report">📄 Copiar Relatório</button>
+              <button type="button" class="btn btn-outline" id="btn-print">🖨️ Salvar / Imprimir PDF</button>
+              <a class="btn btn-primary" id="btn-go-forms" href="#" target="_blank" rel="noopener" style="display:none; background:#135b8a;">📤 Abrir Formulário de Entrega</a>
+            </div>
+            <span class="copy-toast" id="copy-toast"></span>
+          </div>
+
+          <div>
+            <h3 style="font-family:var(--font-display); font-size:1.05rem; margin-bottom:10px;">Desempenho por Fase</h3>
+            <table class="cert-table">
+              <thead>
+                <tr>
+                  <th>Fase / Conteúdo</th>
+                  <th style="text-align:center;">Tentativas no Portão</th>
+                  <th style="text-align:center;">Pontuação</th>
+                </tr>
+              </thead>
+              <tbody id="cert-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./config_links.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // MOTOR DE CÓDIGO COMPATÍVEL COM validador_professor.html (PREFIXO ESC9)
+      // =========================================================================
+      const AUTH_SALT = 'PINHEIROS-CI9-3TRI-2026-PR';
+
+      function normalizeNameKey(raw) {
+        const cleaned = String(raw || '')
+          .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+          .toUpperCase().replace(/[^A-Z\s]/g, ' ').trim().replace(/\s+/g, ' ');
+        if (!cleaned) return '';
+        const parts = cleaned.split(' ');
+        return parts.length === 1 ? parts[0] : (parts[0] + '_' + parts[parts.length - 1]);
+      }
+
+      function fnvHash36(str, seed) {
+        let h = seed >>> 0;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619) >>> 0;
+        }
+        return h.toString(36).toUpperCase().padStart(7, '0').slice(-4);
+      }
+
+      function generateEscapeCode(name, turma, scores, attempts, minutes) {
+        const t = turma === 'B' ? 'B' : 'A';
+        const sArr = scores.map(n => Math.max(0, Math.min(20, Math.round(n))));
+        const aArr = attempts.map(n => Math.max(1, Math.min(9, Math.round(n))));
+        const mins = Math.max(1, Math.min(99, Math.round(minutes)));
+        const total = sArr.reduce((a, b) => a + b, 0);
+
+        let packedS = 0;
+        for (let i = 0; i < 5; i++) packedS = packedS * 21 + sArr[i];
+        const sCode = packedS.toString(36).toUpperCase().padStart(5, '0');
+
+        let packedA = 0;
+        for (let i = 0; i < 5; i++) packedA = packedA * 9 + (aArr[i] - 1);
+        const aCode = (packedA * 100 + mins).toString(36).toUpperCase().padStart(5, '0');
+
+        const core = `${t}-${String(total).padStart(3, '0')}-${sCode}-${aCode}`;
+        const sigScore = fnvHash36(`${AUTH_SALT}|CORE|${core}`, 2166136261);
+        const nameKey = normalizeNameKey(name);
+        const sigName = fnvHash36(`${AUTH_SALT}|NAME|${nameKey}|${sigScore}`, 3735928559);
+        return `ESC9-${core}-${sigScore}${sigName}`;
+      }
+
+      // =========================================================================
+      // DADOS DAS 5 FASES DO ESCAPE ROOM (IDÊNTICOS À OPÇÃO 1)
+      // =========================================================================
+      const PHASES = [
+        {
+          key: 'f1', next: 'f2', num: '01', aulas: 'Aulas 35 a 37',
+          title: 'Laboratório Celular: Núcleo, DNA e Radiações',
+          subtitle: 'Responda às 2 questões avaliativas, abra o Cadeado do DNA e destrave o Portão 1.',
+          questions: [
+            {
+              id: 'q1',
+              text: '1. Sobre a organização do núcleo das células eucariontes, assinale a alternativa que associa corretamente cada estrutura à sua função:',
+              options: [
+                'A carioteca é exclusiva das bactérias e impede totalmente a saída de qualquer substância do núcleo.',
+                'A carioteca (envoltório nuclear) delimita o núcleo e possui poros que controlam trocas com o citoplasma; o nucléolo produz ribossomos; e a cromatina é formada por DNA associado a proteínas.',
+                'O nucleoplasma é a fita dupla de DNA responsável por digerir partículas estranhas na célula.',
+                'O nucléolo é a membrana externa da célula vegetal que realiza a fotossíntese.'
+              ],
+              correct: 1,
+              fb: 'A carioteca protege o DNA e regula trocas pelos poros; o nucléolo forma ribossomos; a cromatina é DNA + proteínas.'
+            },
+            {
+              id: 'q2',
+              text: '2. Em um hospital, o paciente usa Wi-Fi na sala de espera e depois faz um exame de Raio-X, onde o técnico se protege atrás de uma barreira de chumbo. Qual explicação científica justifica essa diferença?',
+              options: [
+                'O Wi-Fi é uma radiação ionizante mais perigosa que o Raio-X, mas não atravessa paredes.',
+                'Nos exames de Raio-X, os feixes atravessam os ossos com facilidade e são totalmente bloqueados pela pele.',
+                'Os Raios-X são radiações ionizantes de alta energia capazes de arrancar elétrons e provocar mutações no DNA (exigindo blindagem de chumbo), enquanto o Wi-Fi é não-ionizante e de baixa energia.',
+                'O avental de chumbo serve apenas para manter a temperatura da sala e melhorar o foco da radiografia.'
+              ],
+              correct: 2,
+              fb: 'Radiações ionizantes (Raios-X, Gama, UV extremo) podem danificar o DNA e exigem blindagem de chumbo; Wi-Fi e rádio são não-ionizantes.'
+            }
+          ],
+          lock: {
+            title: '🔒 CADEADO DIGITAL 1 (DNA) — Digite a fita complementar do trecho molde: A-T-G-C-A-T',
+            placeholder: 'Digite as 6 letras (ex.: XXXXXX)',
+            regex: /^[Tt][\s-]*[Aa][\s-]*[Cc][\s-]*[Gg][\s-]*[Tt][\s-]*[Aa]$/,
+            errHint: '🔒 Cadeado travado! Regra do DNA: Adenina (A) sempre pareia com Timina (T), e Citosina (C) sempre pareia com Guanina (G). Revise letra por letra de A-T-G-C-A-T.'
+          },
+          gate: {
+            text: '🔑 PORTÃO DA FASE 1 — Qual alternativa descreve corretamente o cariótipo de uma célula somática humana saudável (como uma célula da pele)?',
+            options: [
+              'Possui 46 cromossomos organizados em 23 pares homólogos, sendo 22 pares autossômicos e 1 par sexual (XX na mulher e XY no homem).',
+              'Possui 23 cromossomos desemparelhados, herdados exclusivamente da mãe.',
+              'Possui 92 cromossomos espalhados diretamente no citoplasma, sem envoltório nuclear.',
+              'Possui 46 cromossomos apenas nos homens e 23 cromossomos nas mulheres.'
+            ],
+            correct: 0
+          },
+          reviewTitle: '📘 ESTAÇÃO DE REVISÃO 1 — Núcleo, DNA e Radiações',
+          reviewBullets: [
+            '<strong>Núcleo (eucariontes):</strong> protegido pela carioteca (com poros), preenchido pelo nucleoplasma, contém nucléolo (fabrica ribossomos) e cromatina (DNA + proteínas).',
+            '<strong>DNA:</strong> dupla hélice com pareamento obrigatório <code>A–T</code> e <code>C–G</code>.',
+            '<strong>Cariótipo humano:</strong> células somáticas são diploides (<code>2n = 46</code>), em <strong>23 pares homólogos</strong> (22 autossômicos + 1 par sexual: <strong>XX</strong> mulher / <strong>XY</strong> homem).',
+            '<strong>Radiações:</strong> Não-ionizantes (Wi-Fi, rádio, luz visível) não quebram o DNA; Ionizantes (Raios-X, Gama) têm alta energia e exigem proteção de <strong>chumbo</strong>.'
+          ]
+        },
+        {
+          key: 'f2', next: 'f3', num: '02', aulas: 'Aulas 38 a 40',
+          title: 'Central de Divisão Celular e Hereditariedade',
+          subtitle: 'Diferencie Mitose, Meiose e Processos Reprodutivos para destravar o Setor 3.',
+          questions: [
+            {
+              id: 'q3',
+              text: '3. Ao observar no microscópio células da ponta de uma raiz em crescimento, um estudante viu os cromossomos altamente condensados e enfileirados exatamente no centro da célula (placa equatorial). Que processo e qual fase estão ocorrendo?',
+              options: [
+                'Meiose, na fase de Telófase.',
+                'Mitose, na fase de Metáfase.',
+                'Mitose, na fase de Anáfase.',
+                'Fecundação, na fase de Prófase.'
+              ],
+              correct: 1,
+              fb: 'Crescimento ocorre por Mitose; na sequência Pró-Meta-Ana-Tel, a Metáfase alinha os cromossomos no meio da célula (placa equatorial).'
+            },
+            {
+              id: 'q4',
+              text: '4. Uma lavoura A foi plantada apenas por mudas/estacas (reprodução assexuada — clones), enquanto a lavoura B veio de sementes formadas por polinização (reprodução sexuada). Se uma praga nova surgir, qual lavoura tem maior chance de apresentar indivíduos resistentes?',
+              options: [
+                'A lavoura A, pois clones geneticamente idênticos evoluem mais rápido sem gametas.',
+                'Nenhuma das duas, pois o tipo de reprodução não altera a diversidade genética.',
+                'A lavoura B, pois a reprodução sexuada envolve meiose (com crossing-over) e fecundação, gerando variabilidade genética.',
+                'A lavoura A, pois a reprodução assexuada duplica os cromossomos a cada geração.'
+              ],
+              correct: 2,
+              fb: 'A reprodução sexuada gera variabilidade genética (meiose com crossing-over + fecundação), aumentando as chances de sobrevivência diante de pragas ou mudanças.'
+            }
+          ],
+          lock: null,
+          gate: {
+            text: '🔑 PORTÃO DA FASE 2 — O gato doméstico possui 38 cromossomos (2n = 38) nas células do corpo. Quantos cromossomos terão, respectivamente, uma nova célula da pele (mitose) e um espermatozoide (meiose)?',
+            options: [
+              '38 cromossomos na célula da pele (2 células idênticas) e 19 cromossomos no espermatozoide (4 células variadas).',
+              '19 cromossomos na célula da pele e 38 cromossomos no espermatozoide.',
+              '38 cromossomos tanto na célula da pele quanto no espermatozoide.',
+              '76 cromossomos na célula da pele e 38 cromossomos no espermatozoide.'
+            ],
+            correct: 0
+          },
+          reviewTitle: '📘 ESTAÇÃO DE REVISÃO 2 — Mitose, Meiose e Reprodução',
+          reviewBullets: [
+            '<strong>Mitose (células somáticas):</strong> gera <strong>2 células-filhas idênticas</strong> mantendo o mesmo número de cromossomos (<code>2n → 2n</code>). Crescimento e cicatrização.',
+            '<strong>Meiose (gônadas):</strong> gera <strong>4 células-filhas variadas</strong> com a <strong>metade</strong> dos cromossomos (<code>2n → n</code>), formando os gametas. Tem <strong>crossing-over</strong>.',
+            '<strong>Regra prática:</strong> se o animal tem <code>2n = 38</code>, na mitose continua <strong>38</strong>; na meiose reduz pela metade (<code>38 ÷ 2 = 19</code>).'
+          ]
+        },
+        {
+          key: 'f3', next: 'f4', num: '03', aulas: 'Aulas 41 a 43',
+          title: 'Detetive Mendeliano & Biotecnologia',
+          subtitle: 'Resolva a 1ª Lei de Mendel, quebre o Cadeado de Punnett e identifique OGMs.',
+          questions: [
+            {
+              id: 'q5',
+              text: '5. Nos experimentos de Gregor Mendel, o cruzamento de ervilhas puras amarelas (VV) com verdes puras (vv) gerou uma F1 com 100% de amarelas (Vv). Quando Mendel autofecundou a F1 (Vv × Vv), o que ocorreu na F2?',
+              options: [
+                '100% das ervilhas continuaram amarelas, pois o alelo verde foi destruído.',
+                '50% nasceram amarelas e 50% nasceram verdes.',
+                'A cor verde reapareceu na proporção de 3 amarelas para 1 verde (75% : 25%), provando que os alelos se separam na formação dos gametas.',
+                'Nasceram ervilhas metade amarelas e metade verdes manchadas.'
+              ],
+              correct: 2,
+              fb: 'Na F2 (Vv × Vv), surgem VV (25%), Vv (50%) e vv (25%) → proporção fenotípica 3 dominantes : 1 recessiva (75% : 25%).'
+            },
+            {
+              id: 'q6',
+              text: '6. A insulina humana usada no tratamento do diabetes é produzida em larga escala por bactérias que receberam o gene humano produtor desse hormônio. Na Biotecnologia, essas bactérias são classificadas como:',
+              options: [
+                'Clones naturais formados por meiose.',
+                'Organismos transgênicos (OGMs), pois receberam e expressam um gene proveniente de outra espécie.',
+                'Espécies fósseis reconstruídas por seleção artificial.',
+                'Organismos fixistas sem modificação no DNA.'
+              ],
+              correct: 1,
+              fb: 'Organismos transgênicos (OGMs) são aqueles que receberam e expressam genes transferidos de outra espécie distinta.'
+            }
+          ],
+          lock: {
+            title: '🔒 CADEADO DIGITAL 2 (Quadro de Punnett) — Em porquinhos-da-índia, pelo preto (B) domina sobre branco (b). Cruzando dois heterozigotos (Bb × Bb), qual a porcentagem (%) de nascer pelo branco (bb)?',
+            placeholder: 'Digite a porcentagem (ex.: 50%)',
+            regex: /^\s*25\s*%?\s*$/,
+            errHint: '🔒 Cadeado travado! Monte a grade 2×2 para Bb × Bb: os 4 resultados são BB, Bb, Bb e bb. Quantos dos 4 quadrantes são bb? Cada quadrante vale 25%!'
+          },
+          gate: {
+            text: '🔑 PORTÃO DA FASE 3 — No ser humano, o lobo da orelha solto é dominante (P) e o lobo preso é recessivo (p). Cruzando pai heterozigoto (Pp) × mãe de lobo preso (pp), qual a chance de nascer criança com lobo preso (pp)?',
+            options: [
+              '0% (nenhum quadrante pp).',
+              '25% (1 em 4 quadrantes).',
+              '50% (2 em 4 quadrantes: o cruzamento gera Pp, Pp, pp, pp).',
+              '100% (todos os filhos nascem pp).'
+            ],
+            correct: 2
+          },
+          reviewTitle: '📘 ESTAÇÃO DE REVISÃO 3 — 1ª Lei de Mendel e Quadro de Punnett',
+          reviewBullets: [
+            '<strong>Dominante (P):</strong> aparece em <code>PP</code> ou <code>Pp</code>. <strong>Recessivo (p):</strong> só aparece em dose dupla (<code>pp</code>).',
+            '<strong>Cruzamento <code>Pp × pp</code>:</strong> Pai envia gametas <code>P</code> e <code>p</code>; Mãe envia <code>p</code> e <code>p</code>. Grade 2×2: <code>[Pp] [Pp] [pp] [pp]</code>.',
+            '<strong>Porcentagens:</strong> 2 de 4 quadrantes são <code>pp</code> → <strong>50%</strong> (cada quadrante = 25%).'
+          ]
+        },
+        {
+          key: 'f4', next: 'f5', num: '04', aulas: 'Aulas 44 a 48',
+          title: 'Tribunal da Evolução e Especiação',
+          subtitle: 'Analise evidências evolutivas, o Neodarwinismo, o Cadeado da Especiação e Lamarck × Darwin.',
+          questions: [
+            {
+              id: 'q7',
+              text: '7. O braço humano, a nadadeira da baleia e a asa do morcego têm os mesmos ossos básicos e mesma origem embrionária, apesar de funções diferentes. Já a asa da ave e a asa da borboleta servem para voar, mas têm origens embrionárias totalmente diferentes. Esses casos exemplificam, respectivamente:',
+              options: [
+                'Órgãos homólogos (evidenciam ancestralidade comum) e órgãos análogos (mesma função sem parentesco próximo).',
+                'Órgãos análogos e órgãos homólogos.',
+                'Fósseis de transição e reprodução assexuada.',
+                'Isolamento geográfico e mutação induzida.'
+              ],
+              correct: 0,
+              fb: 'Homólogos = mesma origem embrionária/ancestral comum; Análogos = mesma função adaptativa com origens embrionárias distintas.'
+            },
+            {
+              id: 'q8',
+              text: '8. Quando antibióticos são usados incorretamente, populações de bactérias podem se tornar resistentes ao medicamento. Segundo a Teoria Sintética da Evolução (Neodarwinismo), como surge e se espalha essa resistência?',
+              options: [
+                'O antibiótico obriga as bactérias a criarem voluntariamente uma mutação benéfica.',
+                'As bactérias se esforçam para sobreviver e passam o esforço pela Lei do Uso e Desuso.',
+                'Mutações aleatórias já haviam gerado algumas bactérias resistentes na população; o antibiótico atua como seleção natural, eliminando as sensíveis e permitindo que as resistentes sobrevivam e se reproduzam.',
+                'As bactérias são fixistas e nunca sofrem alterações genéticas.'
+              ],
+              correct: 2,
+              fb: 'No Neodarwinismo, mutações aleatórias geram variações prévias e o ambiente (antibiótico) seleciona os organismos já resistentes.'
+            }
+          ],
+          lock: {
+            title: '🔒 CADEADO DIGITAL 3 (Especiação Alopátrica) — Digite as 4 letras na ordem cronológica correta (ex.: ABCD):<br><span style="font-weight:500; font-size:0.86rem; display:block; margin-top:8px; color:#d7e5de;">[A] Isolamento reprodutivo (não geram mais descendentes férteis → novas espécies)<br>[B] Isolamento geográfico (barreira física separa a população em dois grupos)<br>[C] População ancestral comum vive junta no mesmo território contínuo<br>[D] Diferenciação genética (mutações e seleção natural diferentes em cada ambiente)</span>',
+            placeholder: 'Digite a sequência de 4 letras (ex.: XXXX)',
+            regex: /^[Cc][\s-]*[Bb][\s-]*[Dd][\s-]*[Aa]$/,
+            errHint: '🔒 Sequência incorreta! Pense passo a passo: 1º população única original → 2º barreira geográfica separa → 3º diferenciação genética → 4º isolamento reprodutivo consolida as novas espécies.'
+          },
+          gate: {
+            text: '🔑 PORTÃO DA FASE 4 — À luz da genética moderna, por que a Lei da Transmissão dos Caracteres Adquiridos de Lamarck está equivocada?',
+            options: [
+              'Porque Lamarck afirmava que as espécies eram fixas e nunca mudavam.',
+              'Porque os fósseis provam que os animais nunca precisaram se adaptar ao ambiente.',
+              'Porque modificações físicas adquiridas em vida nas células do corpo (somáticas) não alteram o DNA dos gametas e não passam para os filhos.',
+              'Porque a evolução depende apenas da vontade individual de cada organismo.'
+            ],
+            correct: 2
+          },
+          reviewTitle: '📘 ESTAÇÃO DE REVISÃO 4 — Teorias Evolutivas e Especiação',
+          reviewBullets: [
+            '<strong>Fixismo:</strong> espécies seriam imutáveis (superado pelos fósseis).',
+            '<strong>Lamarckismo:</strong> Uso e Desuso + Caracteres Adquiridos. <strong>Erro:</strong> mudanças adquiridas no corpo (células somáticas) NÃO alteram o DNA dos gametas e não passam aos filhos.',
+            '<strong>Darwin + Neodarwinismo:</strong> Mutações (fonte primária de novos alelos) + Recombinação geram variabilidade; a Seleção Natural favorece os mais adaptados.'
+          ]
+        },
+        {
+          key: 'f5', next: 'cert', num: '05', aulas: 'Aulas 49 e 50',
+          title: 'Guardião de Curitiba: SNUC e Sustentabilidade',
+          subtitle: 'Último setor! Aplique o SNUC no Paraná/Curitiba e os princípios da Sustentabilidade.',
+          questions: [
+            {
+              id: 'q9',
+              text: '9. Pelo SNUC (Lei nº 9.985/2000), temos em Curitiba/RMC o Parque Estadual da Serra da Baitaca e o Parque Estadual do Pico Paraná de um lado, e a APA do Passaúna e a APA do Iraí de outro. Qual opção diferencia corretamente esses dois grupos?',
+              options: [
+                'Os Parques Estaduais são de Proteção Integral (permitem apenas uso indireto, como pesquisa e trilhas controladas, sem moradores); já as APAs são de Uso Sustentável (conciliam conservação dos mananciais com presença humana sob regras).',
+                'Nas Unidades de Proteção Integral é liberada a extração comercial de madeira e a instalação de indústrias poluentes.',
+                'Nas Unidades de Uso Sustentável é proibida qualquer presença de moradores ou comunidades tradicionais.',
+                'As RPPNMs de Curitiba permitem derrubar a Floresta com Araucária para construir estacionamentos.'
+              ],
+              correct: 0,
+              fb: 'Proteção Integral = preservação rigorosa (uso indireto); Uso Sustentável = conservação conciliada com uso responsável e regras (APAs, RESEX, RPPNMs).'
+            },
+            {
+              id: 'q10',
+              text: '10. Em áreas urbanas, substituir florestas e matas ciliares por excesso de asfalto agrava enchentes, enquanto lançar esgoto sem tratamento em rios provoca mortandade de peixes. Quais processos explicam esses dois impactos?',
+              options: [
+                'O asfalto aumenta a infiltração da chuva no solo, e o esgoto congela a água dos rios.',
+                'A impermeabilização do solo reduz a infiltração da água da chuva (aumentando o escoamento superficial) e o esgoto gera eutrofização (excesso de nutrientes → algas consomem o oxigênio da água).',
+                'As matas ciliares causam enchentes por segurarem a chuva, e a eutrofização aumenta o oxigênio para os peixes.',
+                'Ambos são fenômenos puramente naturais sem relação com ações humanas.'
+              ],
+              correct: 1,
+              fb: 'Solo impermeabilizado favorece alagamentos; esgoto/fertilizantes em rios causam eutrofização e morte de peixes por falta de oxigênio.'
+            }
+          ],
+          lock: null,
+          gate: {
+            text: '🔑 PORTÃO FINAL (FASE 5) — Qual definição expressa corretamente o conceito de Desenvolvimento Sustentável?',
+            options: [
+              'Explorar ao máximo os recursos naturais hoje para acelerar o lucro imediato.',
+              'Proibir completamente todas as atividades econômicas e a vida nas cidades.',
+              'Atender às necessidades das gerações atuais sem comprometer a capacidade das futuras gerações suprirem as suas, equilibrando as dimensões ambiental, social e econômica.',
+              'Substituir todas as Unidades de Conservação por monoculturas urbanas.'
+            ],
+            correct: 2
+          },
+          reviewTitle: '📘 ESTAÇÃO DE REVISÃO 5 — SNUC e Sustentabilidade',
+          reviewBullets: [
+            '<strong>Desenvolvimento Sustentável:</strong> atender às necessidades atuais <strong>sem comprometer as futuras gerações</strong>.',
+            '<strong>Tripé da Sustentabilidade:</strong> equilibra as dimensões <strong>ambiental, social e econômica</strong>.',
+            '<strong>Práticas:</strong> consumo consciente, economia circular, energias renováveis, corredores ecológicos e respeito às UCs (SNUC).'
+          ]
+        }
+      ];
+
+      // =========================================================================
+      // ESTADO SALVO EM LOCALSTORAGE
+      // =========================================================================
+      const STORAGE_KEY = 'pinheiros_esc_3tri_v1';
+      let state = {
+        started: false, name: '', turma: '', startTs: 0, finishTs: 0, current: 'start',
+        phases: {
+          f1: { unlocked: false, score: 0, attempts: 0 },
+          f2: { unlocked: false, score: 0, attempts: 0 },
+          f3: { unlocked: false, score: 0, attempts: 0 },
+          f4: { unlocked: false, score: 0, attempts: 0 },
+          f5: { unlocked: false, score: 0, attempts: 0 }
+        },
+        picks: {}, // qId -> optionIndex, gate_fX -> optionIndex
+        locks: {}  // fX -> text
+      };
+
+      function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+      function load() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && p.phases) state = Object.assign(state, p);
+          }
+        } catch (e) {}
+      }
+
+      const LETTERS = ['A', 'B', 'C', 'D'];
+
+      function buildPhasesUI() {
+        const mount = document.getElementById('phases-mount');
+        mount.innerHTML = '';
+
+        PHASES.forEach(ph => {
+          const sec = document.createElement('section');
+          sec.id = 'screen-' + ph.key;
+          sec.className = 'screen';
+
+          const qsHtml = ph.questions.map(q => {
+            const opts = q.options.map((o, idx) => `
+              <button type="button" class="opt-btn" data-q="${q.id}" data-idx="${idx}">
+                <span class="opt-letter">${LETTERS[idx]}</span>
+                <span>${o}</span>
+              </button>
+            `).join('');
+            return `
+              <div class="q-card" id="card-${q.id}">
+                <div class="q-kicker"><span>Questão Avaliativa</span><span>10 pontos</span></div>
+                <div class="q-title">${q.text}</div>
+                <div class="opt-list">${opts}</div>
+                <div class="q-fb" id="fb-${q.id}"></div>
+              </div>
+            `;
+          }).join('');
+
+          const lockHtml = ph.lock ? `
+            <div class="q-card lock-card" id="lock-${ph.key}">
+              <div class="q-kicker"><span>Cadeado Digital Obrigatório</span><span>Desbloqueio</span></div>
+              <div class="q-title">${ph.lock.title}</div>
+              <div class="lock-input-row">
+                <input type="text" class="lock-input" id="inp-lock-${ph.key}" placeholder="${ph.lock.placeholder}" autocomplete="off">
+              </div>
+              <div class="q-fb" id="fb-lock-${ph.key}"></div>
+            </div>
+          ` : '';
+
+          const gateOpts = ph.gate.options.map((o, idx) => `
+            <button type="button" class="opt-btn" data-q="gate_${ph.key}" data-idx="${idx}">
+              <span class="opt-letter">${LETTERS[idx]}</span>
+              <span>${o}</span>
+            </button>
+          `).join('');
+
+          const revBullets = ph.reviewBullets.map(b => `<li>${b}</li>`).join('');
+
+          sec.innerHTML = `
+            <div class="phase-head">
+              <div>
+                <div class="phase-tag">FASE ${ph.num} • ${ph.aulas}</div>
+                <h2>${ph.title}</h2>
+                <div class="sub">${ph.subtitle}</div>
+              </div>
+              <div class="hud-pill" style="background:rgba(255,255,255,0.14); border-color:rgba(255,255,255,0.25); color:#fff;">
+                Setor ${ph.num}: <code id="score-${ph.key}" style="color:#fde68a;">0/20</code>
+              </div>
+            </div>
+
+            <div class="review-station" id="rev-${ph.key}">
+              <h3>${ph.reviewTitle}</h3>
+              <p style="font-size:0.87rem; color:#16364c; margin-bottom:10px;">O Portão ${ph.num} permaneceu fechado! Releia o resumo abaixo com atenção e depois tente destravar novamente:</p>
+              <ul>${revBullets}</ul>
+              <button type="button" class="btn btn-primary" data-close-rev="${ph.key}">✅ Li a revisão — Voltar para a Fase ${ph.num}</button>
+            </div>
+
+            <div id="body-${ph.key}">
+              ${qsHtml}
+              ${lockHtml}
+              <div class="q-card gate-card" id="gate-${ph.key}">
+                <div class="q-kicker"><span>Portão de Desbloqueio (Obrigatório)</span><span>Ramificação Automática</span></div>
+                <div class="q-title">${ph.gate.text}</div>
+                <div class="opt-list">${gateOpts}</div>
+                <div class="q-fb" id="fb-gate-${ph.key}"></div>
+              </div>
+
+              <div class="phase-banner" id="banner-${ph.key}"></div>
+
+              <div class="phase-footer">
+                <a class="btn btn-outline" href="./index.html">← Central</a>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-accent" id="unlock-${ph.key}">Destravar Portão ${ph.num} 🔑</button>
+                  <button type="button" class="btn btn-primary" id="next-${ph.key}" data-go="${ph.next}" style="display:none;">
+                    ${ph.next === 'cert' ? 'Abrir Comprovante Final 🏆' : 'Avançar para próxima Fase →'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+          mount.appendChild(sec);
+        });
+
+        // Bind option clicks
+        mount.querySelectorAll('.opt-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const qId = btn.dataset.q;
+            const idx = Number(btn.dataset.idx);
+            const phKey = qId.startsWith('gate_') ? qId.replace('gate_', '') : PHASES.find(p => p.questions.some(q => q.id === qId)).key;
+            if (state.phases[phKey].unlocked) return;
+            state.picks[qId] = idx;
+            btn.parentElement.querySelectorAll('.opt-btn').forEach(b => b.classList.toggle('selected', Number(b.dataset.idx) === idx));
+            save();
+          });
+        });
+
+        // Bind lock inputs
+        PHASES.forEach(ph => {
+          if (ph.lock) {
+            const inp = document.getElementById('inp-lock-' + ph.key);
+            inp.addEventListener('input', () => {
+              state.locks[ph.key] = inp.value;
+              save();
+            });
+          }
+          document.getElementById('unlock-' + ph.key).addEventListener('click', () => checkPhase(ph));
+          const closeRev = document.querySelector(`[data-close-rev="${ph.key}"]`);
+          closeRev.addEventListener('click', () => {
+            document.getElementById('rev-' + ph.key).classList.remove('visible');
+            document.getElementById('body-' + ph.key).style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+      }
+
+      function restoreSelectionsUI() {
+        PHASES.forEach(ph => {
+          ph.questions.forEach(q => {
+            const picked = state.picks[q.id];
+            if (typeof picked === 'number') {
+              document.querySelectorAll(`[data-q="${q.id}"]`).forEach(b => b.classList.toggle('selected', Number(b.dataset.idx) === picked));
+            }
+          });
+          const gPicked = state.picks['gate_' + ph.key];
+          if (typeof gPicked === 'number') {
+            document.querySelectorAll(`[data-q="gate_${ph.key}"]`).forEach(b => b.classList.toggle('selected', Number(b.dataset.idx) === gPicked));
+          }
+          if (ph.lock && state.locks[ph.key]) {
+            document.getElementById('inp-lock-' + ph.key).value = state.locks[ph.key];
+          }
+          if (state.phases[ph.key].unlocked) {
+            applyUnlockedVisuals(ph);
+          }
+        });
+      }
+
+      function applyUnlockedVisuals(ph) {
+        // Mostra gabarito comentado das 2 questões avaliativas e trava a fase
+        ph.questions.forEach(q => {
+          const picked = state.picks[q.id];
+          document.querySelectorAll(`[data-q="${q.id}"]`).forEach(b => {
+            const i = Number(b.dataset.idx);
+            b.disabled = true;
+            b.classList.remove('selected');
+            if (i === q.correct) b.classList.add('is-correct');
+            else if (i === picked) b.classList.add('is-wrong');
+          });
+          const fb = document.getElementById('fb-' + q.id);
+          const ok = picked === q.correct;
+          fb.className = 'q-fb show ' + (ok ? 'ok' : 'err');
+          fb.textContent = (ok ? '✓ Correto (+10 pts)! ' : '✗ Incorreto (0 pts). ') + q.fb;
+        });
+
+        if (ph.lock) {
+          const inp = document.getElementById('inp-lock-' + ph.key);
+          inp.disabled = true;
+          const fbL = document.getElementById('fb-lock-' + ph.key);
+          fbL.className = 'q-fb show ok';
+          fbL.textContent = '🔓 Cadeado Digital aberto com sucesso!';
+        }
+
+        document.querySelectorAll(`[data-q="gate_${ph.key}"]`).forEach(b => {
+          const i = Number(b.dataset.idx);
+          b.disabled = true;
+          b.classList.remove('selected');
+          if (i === ph.gate.correct) b.classList.add('is-correct');
+        });
+        const fbG = document.getElementById('fb-gate-' + ph.key);
+        fbG.className = 'q-fb show ok';
+        fbG.textContent = '🔓 Portão desbloqueado!';
+
+        document.getElementById('unlock-' + ph.key).style.display = 'none';
+        document.getElementById('next-' + ph.key).style.display = 'inline-flex';
+
+        const banner = document.getElementById('banner-' + ph.key);
+        banner.className = 'phase-banner show ok';
+        banner.innerHTML = `✅ <strong>Fase ${ph.num} concluída!</strong> Pontuação registrada neste setor: <strong>${state.phases[ph.key].score} / 20 pontos</strong>. Confira acima o feedback das questões e avance!`;
+      }
+
+      function checkPhase(ph) {
+        const banner = document.getElementById('banner-' + ph.key);
+        // 1. Verificar se respondeu todas as perguntas obrigatórias
+        for (const q of ph.questions) {
+          if (typeof state.picks[q.id] !== 'number') {
+            banner.className = 'phase-banner show warn';
+            banner.textContent = '⚠️ Responda às 2 questões avaliativas antes de tentar destravar o Portão!';
+            return;
+          }
+        }
+        if (typeof state.picks['gate_' + ph.key] !== 'number') {
+          banner.className = 'phase-banner show warn';
+          banner.textContent = '⚠️ Escolha uma alternativa no Portão de Desbloqueio!';
+          return;
+        }
+
+        state.phases[ph.key].attempts += 1;
+
+        // 2. Verificar Cadeado Digital (se houver)
+        if (ph.lock) {
+          const val = (state.locks[ph.key] || '').trim();
+          const fbL = document.getElementById('fb-lock-' + ph.key);
+          if (!ph.lock.regex.test(val)) {
+            fbL.className = 'q-fb show err';
+            fbL.textContent = ph.lock.errHint;
+            banner.className = 'phase-banner show warn';
+            banner.textContent = '🔒 O Cadeado Digital ainda está travado! Leia a dica destacada no painel escuro.';
+            save();
+            return;
+          } else {
+            fbL.className = 'q-fb show ok';
+            fbL.textContent = '🔓 Senha correta! Cadeado Digital aberto.';
+          }
+        }
+
+        // 3. Verificar Portão de Desbloqueio (se errar, abre Estação de Revisão automática!)
+        if (state.picks['gate_' + ph.key] !== ph.gate.correct) {
+          banner.className = 'phase-banner';
+          document.getElementById('body-' + ph.key).style.display = 'none';
+          document.getElementById('rev-' + ph.key).classList.add('visible');
+          save();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+
+        // 4. Portão aberto! Calcula nota das 2 questões avaliativas (10 pts cada = 20 pts)
+        let pts = 0;
+        ph.questions.forEach(q => {
+          if (state.picks[q.id] === q.correct) pts += 10;
+        });
+        state.phases[ph.key].score = pts;
+        state.phases[ph.key].unlocked = true;
+
+        const allDone = PHASES.every(p => state.phases[p.key].unlocked);
+        if (allDone && !state.finishTs) state.finishTs = Date.now();
+
+        applyUnlockedVisuals(ph);
+        save();
+        updateHUD();
+      }
+
+      function allDone() { return PHASES.every(p => state.phases[p.key].unlocked); }
+      function totalScore() { return PHASES.reduce((a, p) => a + state.phases[p.key].score, 0); }
+
+      function canVisit(target) {
+        if (target === 'start') return true;
+        if (!state.started) return false;
+        if (target === 'cert') return allDone();
+        const idx = PHASES.findIndex(p => p.key === target);
+        if (idx <= 0) return true;
+        return state.phases[PHASES[idx - 1].key].unlocked;
+      }
+
+      function updateHUD() {
+        document.getElementById('hud-score').textContent = `${totalScore()}/100`;
+        if (state.started) {
+          document.getElementById('hud-stu').style.display = 'inline-flex';
+          document.getElementById('hud-name').textContent = `${state.name} (9º ${state.turma})`;
+          document.getElementById('btn-reset').style.display = 'inline-block';
+        }
+        PHASES.forEach(ph => {
+          const pState = state.phases[ph.key];
+          const tab = document.querySelector(`.sector-tab[data-go="${ph.key}"]`);
+          const open = canVisit(ph.key);
+          tab.disabled = !open;
+          tab.classList.toggle('done', pState.unlocked);
+          tab.classList.toggle('active', state.current === ph.key);
+          document.getElementById('tb-' + ph.key).textContent = pState.unlocked ? `✓ ${pState.score}` : (open ? '🔓' : '🔒');
+          document.getElementById('score-' + ph.key).textContent = `${pState.score}/20`;
+        });
+        const cTab = document.querySelector('.sector-tab[data-go="cert"]');
+        const ready = allDone();
+        cTab.disabled = !ready;
+        cTab.classList.toggle('done', ready);
+        cTab.classList.toggle('active', state.current === 'cert');
+        document.getElementById('tb-cert').textContent = ready ? '🏆' : '🔒';
+      }
+
+      function renderCert() {
+        const scores = PHASES.map(p => state.phases[p.key].score);
+        const attempts = PHASES.map(p => Math.max(1, state.phases[p.key].attempts));
+        const total = scores.reduce((a, b) => a + b, 0);
+        const mins = Math.max(1, Math.round(((state.finishTs || Date.now()) - (state.startTs || Date.now())) / 60000));
+        const code = generateEscapeCode(state.name, state.turma, scores, attempts, mins);
+
+        document.getElementById('cert-nome').textContent = state.name;
+        document.getElementById('cert-turma').textContent = `9º Ano ${state.turma}`;
+        document.getElementById('cert-time').textContent = `${new Date(state.finishTs || Date.now()).toLocaleDateString('pt-BR')} (${mins} min)`;
+        document.getElementById('cert-nota10').textContent = (total / 10).toFixed(1).replace('.', ',');
+        document.getElementById('cert-nota2').textContent = `Equivalente: ${(total / 50).toFixed(2).replace('.', ',')} / 2,00 pts`;
+        document.getElementById('cert-code').textContent = code;
+
+        document.getElementById('cert-tbody').innerHTML = PHASES.map((p, idx) => `
+          <tr>
+            <td>Fase ${p.num} — ${p.title} (${p.aulas})</td>
+            <td class="mono">${attempts[idx]}ª</td>
+            <td class="mono">${scores[idx]} / 20</td>
+          </tr>
+        `).join('') + `
+          <tr style="background:var(--pine-tint); font-weight:800;">
+            <td>TOTAL GERAL</td><td class="mono">—</td><td class="mono">${total} / 100</td>
+          </tr>
+        `;
+
+        const cfg = window.RECUPERACAO_LINKS || {};
+        if (cfg.FORMS_ENTREGA) {
+          const btnF = document.getElementById('btn-go-forms');
+          btnF.href = cfg.FORMS_ENTREGA;
+          btnF.style.display = 'inline-flex';
+        }
+      }
+
+      function goTo(target) {
+        if (!canVisit(target)) return;
+        state.current = target;
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('visible'));
+        document.getElementById('screen-' + target).classList.add('visible');
+        if (target === 'cert') renderCert();
+        save();
+        updateHUD();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function copyTxt(text, msg) {
+        const toast = document.getElementById('copy-toast');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            toast.textContent = msg;
+            setTimeout(() => { toast.textContent = ''; }, 3500);
+          });
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          toast.textContent = msg;
+          setTimeout(() => { toast.textContent = ''; }, 3500);
+        }
+      }
+
+      function init() {
+        load();
+        buildPhasesUI();
+        restoreSelectionsUI();
+
+        const inpNome = document.getElementById('inp-nome');
+        if (state.name) inpNome.value = state.name;
+        document.querySelectorAll('.turma-btn').forEach(b => {
+          if (state.turma === b.dataset.turma) b.classList.add('selected');
+          b.addEventListener('click', () => {
+            state.turma = b.dataset.turma;
+            document.querySelectorAll('.turma-btn').forEach(x => x.classList.toggle('selected', x.dataset.turma === state.turma));
+          });
+        });
+
+        document.getElementById('btn-start').addEventListener('click', () => {
+          const nome = inpNome.value.trim().replace(/\s+/g, ' ');
+          const err = document.getElementById('start-err');
+          if (nome.length < 5 || nome.split(' ').length < 2) {
+            err.textContent = 'Digite seu nome e sobrenome completos.';
+            inpNome.focus();
+            return;
+          }
+          if (!state.turma) {
+            err.textContent = 'Selecione sua turma (9º Ano A ou 9º Ano B).';
+            return;
+          }
+          err.textContent = '';
+          state.name = nome;
+          state.started = true;
+          if (!state.startTs) state.startTs = Date.now();
+          save();
+          goTo('f1');
+        });
+
+        document.querySelectorAll('[data-go]').forEach(el => {
+          el.addEventListener('click', () => goTo(el.dataset.go));
+        });
+
+        document.getElementById('btn-copy-code').addEventListener('click', () => {
+          copyTxt(document.getElementById('cert-code').textContent, '✓ Código ESC9 copiado! Cole na tarefa do Google Classroom.');
+        });
+        document.getElementById('btn-copy-report').addEventListener('click', () => {
+          const code = document.getElementById('cert-code').textContent;
+          const t = totalScore();
+          const rep = [
+            'ESCAPE ROOM CIENTÍFICO — RECUPERAÇÃO 3º TRIMESTRE (9º ANO)',
+            `Estudante: ${state.name} | Turma: 9º Ano ${state.turma}`,
+            `Pontuação: ${t}/100 (Nota: ${(t / 10).toFixed(1).replace('.', ',')} | Equiv. 2,0: ${(t / 50).toFixed(2).replace('.', ',')})`,
+            `Fases: F1=${state.phases.f1.score}/20 | F2=${state.phases.f2.score}/20 | F3=${state.phases.f3.score}/20 | F4=${state.phases.f4.score}/20 | F5=${state.phases.f5.score}/20`,
+            `Código de Autenticação: ${code}`
+          ].join('\n');
+          copyTxt(rep, '✓ Relatório completo copiado!');
+        });
+        document.getElementById('btn-print').addEventListener('click', () => window.print());
+        document.getElementById('btn-reset').addEventListener('click', () => {
+          if (confirm('Deseja apagar o progresso salvo neste aparelho para iniciar com outro estudante?')) {
+            localStorage.removeItem(STORAGE_KEY);
+            window.location.reload();
+          }
+        });
+
+        if (state.started && state.current && state.current !== 'start' && canVisit(state.current)) {
+          goTo(state.current);
+        } else {
+          updateHUD();
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>

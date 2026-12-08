@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="100%" height="100%">
+  <defs>
+    <!-- Background -->
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+
+    <!-- Spectrums -->
+    <linearGradient id="infra" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.8"/>
+    </linearGradient>
+    <linearGradient id="audible" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.8"/>
+    </linearGradient>
+    <linearGradient id="ultra" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#d946ef" stop-opacity="0.8"/>
+    </linearGradient>
+
+    <!-- Pattern -->
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.05"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="300" rx="12" fill="url(#bg)"/>
+  <rect width="800" height="300" rx="12" fill="url(#grid)"/>
+
+  <!-- Title -->
+  <text x="400" y="40" fill="#ffffff" font-family="system-ui, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" letter-spacing="1">ESPECTRO SONORO</text>
+
+  <!-- Regions -->
+  <!-- Infrasound -->
+  <rect x="40" y="100" width="200" height="80" rx="8" fill="url(#infra)"/>
+  <text x="140" y="125" fill="#ffffff" font-family="system-ui, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">INFRASSOM</text>
+  <text x="140" y="145" fill="#ffffff" fill-opacity="0.8" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">Abaixo de 20 Hz</text>
+  <!-- Elephant Icon (Simple path) -->
+  <g transform="translate(125, 150) scale(0.6)" fill="#ffffff" fill-opacity="0.9">
+    <path d="M22.3,16.5c-0.2-1-0.6-1.9-1.3-2.6c-0.6-0.6-1.3-1-2.1-1.3c-0.8-0.2-1.6-0.3-2.5-0.1c-0.8,0.1-1.6,0.4-2.2,0.9
+      c-0.6,0.5-1.1,1.1-1.4,1.8c-0.3,0.7-0.4,1.5-0.3,2.3c0.1,0.8,0.4,1.5,0.8,2.1c0.4,0.6,1,1.1,1.7,1.5c1.4,0.7,3,0.8,4.5,0.4
+      c1.5-0.4,2.7-1.4,3.3-2.8C23,17.8,22.8,17,22.3,16.5z"/>
+    <path d="M46.7,21.3c-1.4-1-3-1.6-4.7-1.7c-0.2,0-0.5,0-0.7,0.1c-1,0.2-1.9,0.5-2.7,1c-0.8,0.5-1.5,1.1-2.1,1.8
+      c-0.6,0.7-1.1,1.5-1.4,2.4c-0.3,0.9-0.5,1.8-0.5,2.7c0,1,0.2,1.9,0.5,2.8c0.4,0.9,0.9,1.7,1.5,2.4c0.6,0.7,1.3,1.3,2.1,1.8
+      c0.8,0.5,1.7,0.8,2.7,1c0.2,0,0.5,0.1,0.7,0.1c1.7-0.1,3.3-0.7,4.7-1.7c1.4-1,2.5-2.4,3.1-4c0.6-1.6,0.7-3.4,0.3-5
+      C49.5,23.5,48.3,22.1,46.7,21.3z"/>
+    <path d="M10,25.4c0-0.5,0.2-1,0.5-1.4c0.3-0.4,0.8-0.7,1.3-0.9c0.5-0.2,1.1-0.2,1.6-0.1c0.5,0.1,1,0.4,1.4,0.8
+      c0.4,0.4,0.7,0.8,0.8,1.4c0.1,0.5,0.1,1.1-0.1,1.6c-0.2,0.5-0.5,1-0.9,1.3c-0.4,0.3-0.9,0.5-1.4,0.5c-0.8,0-1.5-0.3-2.1-0.9
+      C10.3,27,10,26.2,10,25.4z"/>
+    <circle cx="34" cy="25.5" r="1.5"/>
+  </g>
+
+  <!-- Audible Sound -->
+  <rect x="260" y="80" width="280" height="120" rx="8" fill="url(#audible)"/>
+  <text x="400" y="115" fill="#ffffff" font-family="system-ui, sans-serif" font-size="18" font-weight="bold" text-anchor="middle">SOM AUDÍVEL</text>
+  <text x="400" y="140" fill="#ffffff" fill-opacity="0.9" font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">20 Hz a 20.000 Hz</text>
+  <!-- Human Ear / Person -->
+  <g transform="translate(385, 155) scale(0.7)" fill="#ffffff" fill-opacity="0.9">
+    <path d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z"/>
+  </g>
+
+  <!-- Ultrasound -->
+  <rect x="560" y="100" width="200" height="80" rx="8" fill="url(#ultra)"/>
+  <text x="660" y="125" fill="#ffffff" font-family="system-ui, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">ULTRASSOM</text>
+  <text x="660" y="145" fill="#ffffff" fill-opacity="0.8" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">Acima de 20.000 Hz</text>
+  <!-- Bat / Ultrasound Icon -->
+  <g transform="translate(640, 150) scale(0.6)" fill="#ffffff" fill-opacity="0.9">
+    <path d="M22,12L19,16V22L22,20L25,22V16L22,12M9,13L4,19L14,20L19,16V13L9,13M35,13L40,19L30,20L25,16V13L35,13Z"/>
+  </g>
+
+  <!-- Waveform overlay representing frequency increase -->
+  <path d="M 40 250 Q 50 220, 60 250 T 80 250 T 100 250 T 120 250 T 140 250 T 160 250 T 180 250 T 200 250 T 220 250" fill="none" stroke="#ef4444" stroke-width="2" stroke-opacity="0.6"/>
+  <path d="M 260 250 Q 265 200, 270 250 T 280 250 T 290 250 T 300 250 T 310 250 T 320 250 T 330 250 T 340 250 T 350 250 T 360 250 T 370 250 T 380 250 T 390 250 T 400 250 T 410 250 T 420 250 T 430 250 T 440 250 T 450 250 T 460 250 T 470 250 T 480 250 T 490 250 T 500 250 T 510 250 T 520 250 T 530 250 T 540 250" fill="none" stroke="#10b981" stroke-width="2" stroke-opacity="0.6"/>
+  <path d="M 560 250 Q 562.5 190, 565 250 T 570 250 T 575 250 T 580 250 T 585 250 T 590 250 T 595 250 T 600 250 T 605 250 T 610 250 T 615 250 T 620 250 T 625 250 T 630 250 T 635 250 T 640 250 T 645 250 T 650 250 T 655 250 T 660 250 T 665 250 T 670 250 T 675 250 T 680 250 T 685 250 T 690 250 T 695 250 T 700 250 T 705 250 T 710 250 T 715 250 T 720 250 T 725 250 T 730 250 T 735 250 T 740 250 T 745 250 T 750 250 T 755 250 T 760 250" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-opacity="0.6"/>
+
+  <text x="400" y="280" fill="#ffffff" fill-opacity="0.6" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">Aumento de Frequência (Hz) →</text>
+</svg>

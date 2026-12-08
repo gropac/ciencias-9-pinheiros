@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="100%" height="100%">
+  <defs>
+    <!-- Background -->
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050505"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+
+    <linearGradient id="sine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+
+    <linearGradient id="flute" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+
+    <linearGradient id="voice" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#ffffff" stroke-width="1" stroke-opacity="0.05"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="400" rx="12" fill="url(#bg)"/>
+  <rect width="800" height="400" rx="12" fill="url(#grid)"/>
+
+  <!-- Title -->
+  <text x="400" y="40" fill="#ffffff" font-family="system-ui, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" letter-spacing="1">O TIMBRE E O FORMATO DA ONDA</text>
+  <text x="400" y="60" fill="#9ca3af" font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">Mesma Frequência e Amplitude, Formatos Diferentes</text>
+
+  <!-- Diapason (Sine Wave) -->
+  <g transform="translate(50, 120)">
+    <line x1="0" y1="0" x2="700" y2="0" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1"/>
+    <text x="-10" y="5" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="16" font-weight="bold" text-anchor="end">Diapasão</text>
+    <path d="M 20 0 C 60 -60, 100 -60, 140 0 C 180 60, 220 60, 260 0 C 300 -60, 340 -60, 380 0 C 420 60, 460 60, 500 0 C 540 -60, 580 -60, 620 0 C 660 60, 700 60, 740 0" fill="none" stroke="url(#sine)" stroke-width="4"/>
+  </g>
+
+  <!-- Flute (Complex Wave) -->
+  <g transform="translate(50, 220)">
+    <line x1="0" y1="0" x2="700" y2="0" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1"/>
+    <text x="-10" y="5" fill="#34d399" font-family="system-ui, sans-serif" font-size="16" font-weight="bold" text-anchor="end">Flauta</text>
+    <!-- Made up of sin(x) + 0.3*sin(3x) roughly -->
+    <path d="M 20 0 Q 50 -70, 80 -40 T 140 0 Q 170 70, 200 40 T 260 0 Q 290 -70, 320 -40 T 380 0 Q 410 70, 440 40 T 500 0 Q 530 -70, 560 -40 T 620 0 Q 650 70, 680 40 T 740 0" fill="none" stroke="url(#flute)" stroke-width="4"/>
+  </g>
+
+  <!-- Voice/Violin (Jagged Wave) -->
+  <g transform="translate(50, 320)">
+    <line x1="0" y1="0" x2="700" y2="0" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1"/>
+    <text x="-10" y="5" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="16" font-weight="bold" text-anchor="end">Voz</text>
+    <!-- Sawtooth like or complex harmonic -->
+    <path d="M 20 0 L 40 -40 L 60 -20 L 80 -60 L 110 10 L 140 0 L 160 40 L 180 20 L 200 60 L 230 -10 L 260 0 L 280 -40 L 300 -20 L 320 -60 L 350 10 L 380 0 L 400 40 L 420 20 L 440 60 L 470 -10 L 500 0 L 520 -40 L 540 -20 L 560 -60 L 590 10 L 620 0 L 640 40 L 660 20 L 680 60 L 710 -10 L 740 0" fill="none" stroke="url(#voice)" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+
+</svg>
