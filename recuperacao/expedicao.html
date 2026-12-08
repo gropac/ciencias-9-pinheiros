@@ -978,11 +978,40 @@
       background: #13251d;
       color: #f4f1ea;
       border-radius: var(--radius-md);
-      padding: 20px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      margin-top: 10px;
     }
+
+    .sync-box {
+      border-radius: 14px;
+      padding: 20px 22px;
+      border: 2px solid var(--border-strong);
+      background: var(--paper);
+      display: grid;
+      gap: 10px;
+    }
+    .sync-box.is-sending { border-color: var(--cobalt); background: var(--cobalt-tint); color: #16364c; }
+    .sync-box.is-ok { border-color: var(--pine); background: var(--pine-tint); color: var(--pine-deep); }
+    .sync-box.is-err { border-color: var(--amber); background: var(--amber-tint); color: #7a3307; }
+    .sync-title { font-family: var(--font-display); font-size: 1.18rem; font-weight: 800; }
+    .sync-msg { font-size: 0.9rem; font-weight: 500; }
+    .backup-details {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      background: var(--paper);
+    }
+    .backup-details summary {
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      list-style: none;
+    }
+    .backup-details summary::-webkit-details-marker { display: none; }
 
     .code-vault-label {
       font-size: 0.76rem;
@@ -1113,7 +1142,7 @@
           <span class="eyebrow">Caderno Interativo de Recuperação • 3º Trimestre</span>
           <h1>5 Missões para Recuperar Ciências do 9º Ano</h1>
           <p class="lead">
-            Resolva os desafios práticos diretamente na tela sobre todo o conteúdo do 3º trimestre. Ao completar as 5 missões, o sistema gera seu <strong>Comprovante + Código de Autenticação</strong> para entregar no Google Classroom.
+            Resolva os desafios práticos diretamente na tela sobre todo o conteúdo do 3º trimestre. Ao completar as 5 missões, sua nota é <strong>enviada automaticamente para o professor</strong>!
           </p>
           <ul class="mission-roadmap">
             <li><span class="rm-code">M01</span> <strong>Núcleo, DNA e Radiações</strong> (Aulas 35–37) — Pareador de dupla hélice e filtro radiológico</li>
@@ -1126,7 +1155,7 @@
 
         <div class="login-box">
           <h2>Identificação do Estudante</h2>
-          <p class="note">Seu nome completo e turma ficam vinculados ao código final de comprovação.</p>
+          <p class="note">Digite seu nome completo e turma para que sua nota seja registrada automaticamente para o professor ao concluir.</p>
 
           <div class="field-group">
             <label for="input-nome">Nome completo (sem abreviações)</label>
@@ -1526,20 +1555,29 @@
             <div class="id-tile"><span>Conclusão / Tempo</span><strong id="cert-time">—</strong></div>
           </div>
 
-          <div class="code-vault">
-            <div class="code-vault-label">Código de Autenticação para o Google Classroom</div>
-            <div class="auth-code-display" id="cert-code">PIN9-...</div>
-            <p style="font-size:0.82rem; color:#cbd8d0;">
-              Copie este código e cole no <strong>Formulário de Entrega do Google Classroom</strong> exatamente com o mesmo nome cadastrado acima. O professor validará o código automaticamente.
-            </p>
+          <div class="sync-box is-sending" id="sync-box">
+            <div class="sync-title" id="sync-title">⏳ Enviando sua nota para o professor...</div>
+            <div class="sync-msg" id="sync-msg">Aguarde um instante enquanto salvamos sua pontuação na planilha do professor.</div>
             <div class="cert-actions no-print">
-              <button type="button" class="btn btn-accent" id="btn-copy-code">📋 Copiar Código</button>
-              <button type="button" class="btn btn-primary" id="btn-copy-report">📄 Copiar Relatório Completo</button>
-              <button type="button" class="btn btn-outline" id="btn-print-cert">🖨️ Salvar / Imprimir PDF</button>
+              <button type="button" class="btn btn-accent" id="btn-retry-send" style="display:none;">🔄 Tentar enviar novamente</button>
+              <button type="button" class="btn btn-outline" id="btn-print-cert">🖨️ Salvar / Imprimir Comprovante (PDF)</button>
+              <a class="btn btn-primary" href="./index.html">← Voltar à Central</a>
               <a class="btn btn-primary" id="btn-go-forms-exp" href="#" target="_blank" rel="noopener" style="display:none; background:#135b8a;">📤 Abrir Formulário de Entrega</a>
             </div>
-            <span class="copy-toast" id="copy-toast"></span>
           </div>
+
+          <details class="backup-details no-print" id="backup-details">
+            <summary>🔧 Comprovante de backup (use apenas se faltar internet ou se o professor pedir) ▾</summary>
+            <div class="code-vault">
+              <div class="code-vault-label">Código de Backup</div>
+              <div class="auth-code-display" id="cert-code">PIN9-...</div>
+              <div class="cert-actions">
+                <button type="button" class="btn btn-accent" id="btn-copy-code">📋 Copiar Código</button>
+                <button type="button" class="btn btn-primary" id="btn-copy-report">📄 Copiar Relatório Completo</button>
+              </div>
+              <span class="copy-toast" id="copy-toast"></span>
+            </div>
+          </details>
 
           <div>
             <h3 style="font-family:var(--font-display); font-size:1.05rem; margin-bottom:10px;">Detalhamento por Missão</h3>
@@ -1916,6 +1954,7 @@
         startTs: 0,
         finishTs: 0,
         currentScreen: 'start',
+        sentCode: '',
         missions: {
           m1: { done: false, score: 0, attempts: 0 },
           m2: { done: false, score: 0, attempts: 0 },
@@ -2474,6 +2513,55 @@
             <td class="mono">${total} / 100</td>
           </tr>
         `;
+
+        triggerAutoSendExp(authCode, false);
+      }
+
+      async function triggerAutoSendExp(code, forceRetry) {
+        const box = document.getElementById('sync-box');
+        const title = document.getElementById('sync-title');
+        const msg = document.getElementById('sync-msg');
+        const retryBtn = document.getElementById('btn-retry-send');
+        const backup = document.getElementById('backup-details');
+
+        if (!forceRetry && state.sentCode === code) {
+          box.className = 'sync-box is-ok';
+          title.textContent = '✅ Nota enviada com sucesso para o professor!';
+          msg.textContent = 'Sua pontuação já está registrada na planilha do professor. Você já pode fechar esta página ou salvar o comprovante em PDF.';
+          retryBtn.style.display = 'none';
+          return;
+        }
+
+        box.className = 'sync-box is-sending';
+        title.textContent = '⏳ Enviando sua nota automaticamente...';
+        msg.textContent = 'Aguarde alguns segundos enquanto salvamos sua pontuação para o professor.';
+        retryBtn.style.display = 'none';
+
+        const fn = window.enviarNotaAutomatica;
+        const res = fn ? await fn({ name: state.name, code: code }) : { configured: false };
+
+        if (!res.configured) {
+          box.className = 'sync-box is-err';
+          title.textContent = '📌 Atividade concluída! Salve seu comprovante';
+          msg.textContent = 'O envio automático para a planilha ainda não foi ativado pelo professor. Salve em PDF ou copie o código de backup abaixo.';
+          backup.open = true;
+          return;
+        }
+
+        if (res.ok) {
+          state.sentCode = code;
+          saveState();
+          box.className = 'sync-box is-ok';
+          title.textContent = '✅ Nota enviada e registrada com sucesso!';
+          msg.textContent = res.message + ' Você não precisa copiar nenhum código — já pode fechar esta página ou voltar à Central.';
+          retryBtn.style.display = 'none';
+        } else {
+          box.className = 'sync-box is-err';
+          title.textContent = '⚠️ Não foi possível enviar agora';
+          msg.textContent = (res.error || 'Sem conexão no momento.') + ' Clique em "Tentar enviar novamente" ou use o comprovante de backup abaixo.';
+          retryBtn.style.display = 'inline-flex';
+          backup.open = true;
+        }
       }
 
       function goToScreen(target) {
@@ -2633,6 +2721,9 @@
         document.getElementById('verify-m5').addEventListener('click', verifyM5);
 
         // Ações do certificado
+        document.getElementById('btn-retry-send').addEventListener('click', () => {
+          triggerAutoSendExp(document.getElementById('cert-code').textContent, true);
+        });
         document.getElementById('btn-copy-code').addEventListener('click', () => {
           const code = document.getElementById('cert-code').textContent;
           copyText(code, '✓ Código copiado! Agora cole no formulário do Google Classroom.');

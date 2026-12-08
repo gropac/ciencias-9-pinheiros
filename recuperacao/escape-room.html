@@ -322,12 +322,28 @@
     .id-tile span { display: block; font-size: 0.72rem; text-transform: uppercase; font-weight: 700; color: var(--muted); }
     .id-tile strong { font-size: 0.95rem; }
 
-    .code-vault { background: var(--vault); color: #f3efe6; border-radius: 12px; padding: 20px; display: grid; gap: 10px; }
+    .code-vault { background: var(--vault); color: #f3efe6; border-radius: 12px; padding: 18px; display: grid; gap: 10px; margin-top: 10px; }
     .auth-code {
-      font-family: var(--font-mono); font-size: clamp(1rem, 2.4vw, 1.35rem); font-weight: 700;
-      color: #fde68a; background: rgba(255,255,255,0.08); padding: 12px 14px; border-radius: 8px;
+      font-family: var(--font-mono); font-size: clamp(0.95rem, 2.2vw, 1.2rem); font-weight: 700;
+      color: #fde68a; background: rgba(255,255,255,0.08); padding: 10px 12px; border-radius: 8px;
       border: 1px solid rgba(255,255,255,0.18); word-break: break-all;
     }
+    .sync-box {
+      border-radius: 14px; padding: 20px 22px; border: 2px solid var(--border-strong);
+      background: var(--paper); display: grid; gap: 10px;
+    }
+    .sync-box.is-sending { border-color: var(--cobalt); background: var(--cobalt-tint); color: #16364c; }
+    .sync-box.is-ok { border-color: var(--pine); background: var(--pine-tint); color: var(--pine-deep); }
+    .sync-box.is-err { border-color: var(--amber); background: var(--amber-tint); color: #7a3307; }
+    .sync-title { font-family: var(--font-display); font-size: 1.18rem; font-weight: 800; }
+    .sync-msg { font-size: 0.9rem; font-weight: 500; }
+    .backup-details {
+      border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; background: var(--paper);
+    }
+    .backup-details summary {
+      cursor: pointer; font-size: 0.82rem; font-weight: 700; color: var(--soft); list-style: none;
+    }
+    .backup-details summary::-webkit-details-marker { display: none; }
     .cert-actions { display: flex; gap: 10px; flex-wrap: wrap; }
     .copy-toast { font-size: 0.82rem; font-weight: 700; color: #86efac; min-height: 1.2em; }
 
@@ -398,7 +414,7 @@
 
         <div class="login-card">
           <h2>Identificação do Estudante</h2>
-          <p class="note">Seu nome completo e turma serão gravados no Código de Autenticação <code>ESC9-...</code>.</p>
+          <p class="note">Digite seu nome completo e turma para que sua nota seja registrada automaticamente para o professor ao final.</p>
           <div class="field">
             <label for="inp-nome">Nome completo (sem abreviações)</label>
             <input type="text" id="inp-nome" class="text-input" placeholder="Ex.: Lucas Henrique Silva" autocomplete="name">
@@ -439,20 +455,29 @@
             <div class="id-tile"><span>Conclusão / Tempo</span><strong id="cert-time">—</strong></div>
           </div>
 
-          <div class="code-vault">
-            <div style="font-size:0.76rem; text-transform:uppercase; letter-spacing:0.06em; color:#a4d4bc; font-weight:700;">Código de Autenticação para o Google Classroom</div>
-            <div class="auth-code" id="cert-code">ESC9-...</div>
-            <p style="font-size:0.83rem; color:#cbd8d0;">
-              Copie este código e envie na tarefa/formulário do <strong>Google Classroom</strong> usando o mesmo nome completo cadastrado acima.
-            </p>
+          <div class="sync-box is-sending" id="sync-box">
+            <div class="sync-title" id="sync-title">⏳ Enviando sua nota para o professor...</div>
+            <div class="sync-msg" id="sync-msg">Aguarde um instante enquanto salvamos sua pontuação na planilha do professor.</div>
             <div class="cert-actions no-print">
-              <button type="button" class="btn btn-accent" id="btn-copy-code">📋 Copiar Código</button>
-              <button type="button" class="btn btn-primary" id="btn-copy-report">📄 Copiar Relatório</button>
-              <button type="button" class="btn btn-outline" id="btn-print">🖨️ Salvar / Imprimir PDF</button>
+              <button type="button" class="btn btn-accent" id="btn-retry-send" style="display:none;">🔄 Tentar enviar novamente</button>
+              <button type="button" class="btn btn-outline" id="btn-print">🖨️ Salvar / Imprimir Comprovante (PDF)</button>
+              <a class="btn btn-primary" href="./index.html">← Voltar à Central</a>
               <a class="btn btn-primary" id="btn-go-forms" href="#" target="_blank" rel="noopener" style="display:none; background:#135b8a;">📤 Abrir Formulário de Entrega</a>
             </div>
-            <span class="copy-toast" id="copy-toast"></span>
           </div>
+
+          <details class="backup-details no-print" id="backup-details">
+            <summary>🔧 Comprovante de backup (use apenas se faltar internet ou se o professor pedir) ▾</summary>
+            <div class="code-vault">
+              <div style="font-size:0.74rem; text-transform:uppercase; letter-spacing:0.06em; color:#a4d4bc; font-weight:700;">Código de Backup</div>
+              <div class="auth-code" id="cert-code">ESC9-...</div>
+              <div class="cert-actions">
+                <button type="button" class="btn btn-accent" id="btn-copy-code">📋 Copiar Código</button>
+                <button type="button" class="btn btn-primary" id="btn-copy-report">📄 Copiar Relatório</button>
+              </div>
+              <span class="copy-toast" id="copy-toast"></span>
+            </div>
+          </details>
 
           <div>
             <h3 style="font-family:var(--font-display); font-size:1.05rem; margin-bottom:10px;">Desempenho por Fase</h3>
@@ -789,7 +814,7 @@
       // =========================================================================
       const STORAGE_KEY = 'pinheiros_esc_3tri_v1';
       let state = {
-        started: false, name: '', turma: '', startTs: 0, finishTs: 0, current: 'start',
+        started: false, name: '', turma: '', startTs: 0, finishTs: 0, current: 'start', sentCode: '',
         phases: {
           f1: { unlocked: false, score: 0, attempts: 0 },
           f2: { unlocked: false, score: 0, attempts: 0 },
@@ -1131,6 +1156,55 @@
           btnF.href = cfg.FORMS_ENTREGA;
           btnF.style.display = 'inline-flex';
         }
+
+        triggerAutoSend(code, false);
+      }
+
+      async function triggerAutoSend(code, forceRetry) {
+        const box = document.getElementById('sync-box');
+        const title = document.getElementById('sync-title');
+        const msg = document.getElementById('sync-msg');
+        const retryBtn = document.getElementById('btn-retry-send');
+        const backup = document.getElementById('backup-details');
+
+        if (!forceRetry && state.sentCode === code) {
+          box.className = 'sync-box is-ok';
+          title.textContent = '✅ Nota enviada com sucesso para o professor!';
+          msg.textContent = 'Sua pontuação já está registrada na planilha do professor. Você já pode fechar esta página ou salvar o comprovante em PDF.';
+          retryBtn.style.display = 'none';
+          return;
+        }
+
+        box.className = 'sync-box is-sending';
+        title.textContent = '⏳ Enviando sua nota automaticamente...';
+        msg.textContent = 'Aguarde alguns segundos enquanto salvamos sua pontuação para o professor.';
+        retryBtn.style.display = 'none';
+
+        const fn = window.enviarNotaAutomatica;
+        const res = fn ? await fn({ name: state.name, code: code }) : { configured: false };
+
+        if (!res.configured) {
+          box.className = 'sync-box is-err';
+          title.textContent = '📌 Atividade concluída! Salve seu comprovante';
+          msg.textContent = 'O envio automático para a planilha ainda não foi ativado pelo professor. Salve em PDF ou copie o código de backup abaixo.';
+          backup.open = true;
+          return;
+        }
+
+        if (res.ok) {
+          state.sentCode = code;
+          save();
+          box.className = 'sync-box is-ok';
+          title.textContent = '✅ Nota enviada e registrada com sucesso!';
+          msg.textContent = res.message + ' Você não precisa copiar nenhum código — já pode fechar esta página ou voltar à Central.';
+          retryBtn.style.display = 'none';
+        } else {
+          box.className = 'sync-box is-err';
+          title.textContent = '⚠️ Não foi possível enviar agora';
+          msg.textContent = (res.error || 'Sem conexão no momento.') + ' Clique em "Tentar enviar novamente" ou use o comprovante de backup abaixo.';
+          retryBtn.style.display = 'inline-flex';
+          backup.open = true;
+        }
       }
 
       function goTo(target) {
@@ -1200,6 +1274,9 @@
           el.addEventListener('click', () => goTo(el.dataset.go));
         });
 
+        document.getElementById('btn-retry-send').addEventListener('click', () => {
+          triggerAutoSend(document.getElementById('cert-code').textContent, true);
+        });
         document.getElementById('btn-copy-code').addEventListener('click', () => {
           copyTxt(document.getElementById('cert-code').textContent, '✓ Código ESC9 copiado! Cole na tarefa do Google Classroom.');
         });
