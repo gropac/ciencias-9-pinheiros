@@ -7,7 +7,7 @@
  */
 window.RECUPERACAO_LINKS = {
   // URL do App da Web do Google Apps Script (termina com /exec)
-  API_NOTAS_URL: "",
+  API_NOTAS_URL: "https://script.google.com/macros/s/AKfycbyJnt4GWMI-dL6Yh3d6jF9zUJfNIdcU2SxoMuWR8La9PJ13j-04eZWfH6MAKRFNgKgqfw/exec",
 
   // Links opcionais de Google Forms (deixe vazio se usar apenas o envio automático)
   FORMS_ENTREGA: "",
